@@ -1,0 +1,4634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Exit Line — Calculator System Pass 61P CTA Details Consistency</title>
+<style>
+:root{
+  --bg:#050505;
+  --text-primary:#f3f0e8;
+  --text-secondary:#8b8780;
+  --text-tertiary:#5f5b55;
+  --long:#7ef0a2;
+  --short:#ff6f61;
+  --line-strong:rgba(255,255,255,.065);
+  --line-soft:rgba(255,255,255,.028);
+  --surface-page-base:#080808;
+  --surface-control:rgba(255,255,255,.035);
+  --surface-nav:rgba(255,255,255,.026);
+  --surface-active:rgba(255,255,255,.052);
+  --surface-active-border:rgba(255,255,255,.032);
+  --surface-nav-border:rgba(255,255,255,.052);
+  --surface-nav-shadow:0 12px 30px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.024);
+  --surface-modal:#090909;
+  --surface-key:rgba(255,255,255,.038);
+  --surface-key-border:rgba(255,255,255,.055);
+  --surface-key-active:rgba(255,255,255,.018);
+  --surface-backdrop:rgba(0,0,0,.72);
+  --sheet-ease-out:cubic-bezier(.32,.72,0,1);
+  --sheet-ease-in:cubic-bezier(.4,0,1,1);
+  --sheet-open-transform:translate3d(0,0,0);
+  --sheet-closed-transform:translate3d(0,100%,0);
+  --divider-section:1px solid var(--line-strong);
+  --divider-row:1px solid var(--line-soft);
+  --divider-control:1px solid var(--line-soft);
+  --divider-nav:1px solid var(--surface-nav-border);
+  --divider-modal:1px solid rgba(255,255,255,.075);
+  --fw-medium:500;
+  --fw-semibold:600;
+  --fw-bold:700;
+  --fs-meta-xs:11px;
+  --fs-meta:12px;
+  --fs-row:16px;
+  --fs-asset:19px;
+  --fs-hero:92px;
+  --hero-number-box-h:88px;
+  --fs-modal-value:52px;
+  --fs-key:24px;
+  --fs-key-muted:20px;
+  --fs-key-delete:22px;
+  --row-pad-y:13px;
+  --screen-x:28px;
+  --screen-top:42px;
+  --screen-bottom:22px;
+  --gap-1:4px;
+  --gap-2:8px;
+  --gap-3:12px;
+  --gap-4:16px;
+  --gap-5:20px;
+  --gap-6:24px;
+  --gap-7:28px;
+  --header-action-size:42px;
+  --header-action-radius:18px;
+  --asset-arrow-gap:7px;
+  --action-size-md:42px;
+  --action-radius-md:18px;
+  --action-bg:var(--surface-control);
+  --action-border:var(--divider-control);
+  --action-color:var(--text-secondary);
+  --action-font-size:15px;
+  --hero-footer-pad-y:var(--gap-4);
+  --hero-footer-gap:var(--gap-4);
+  --hero-separator:1px solid rgba(255,255,255,.048);
+  --hero-separator-soft:1px solid rgba(255,255,255,.024);
+  --value-column-w:128px;
+  --value-column-w-compact:112px;
+  --details-section-gap:30px;
+  --modal-radius:30px;
+  --modal-pad-x:24px;
+  --modal-pad-bottom:calc(18px + env(safe-area-inset-bottom));
+  --modal-handle-w:34px;
+  --modal-handle-h:5px;
+  --modal-handle-opacity:.30;
+  --modal-handle-opacity-active:.46;
+  --modal-grip-zone-h:44px;
+  --modal-key-h:54px;
+  --modal-key-radius:10px;
+  --modal-tab-h:38px;
+  --nav-w:72%;
+  --nav-h:50px;
+  --sheet-search-h:76svh;
+  --sheet-peek-top:40px;
+  --sheet-input-top:104px;
+  --sheet-details-top:60px;
+  --sheet-info-h:520px;
+  --sheet-full-h:100svh;
+  --control-h:48px;
+  --control-radius:18px;
+}
+
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body,
+.app{
+  overscroll-behavior:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+
+img,
+svg{
+  -webkit-user-drag:none;
+  user-drag:none;
+  pointer-events:none;
+}
+
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+:where(button,[role="button"],.row,.key,.modal-tab,.nav-item,.contract-row,.header-identity,.header-direction,.utility-action){
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+  -webkit-touch-callout:none;
+}
+
+:where(button,[role="button"],.row,.key,.modal-tab,.nav-item,.contract-row,.header-identity,.header-direction,.utility-action):focus{
+  outline:none;
+}
+
+:where(button,[role="button"],.row,.key,.modal-tab,.nav-item,.contract-row,.header-identity,.header-direction,.utility-action):focus-visible{
+  outline:none;
+}
+
+html,
+body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text-primary);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+  letter-spacing:-.025em;
+}
+
+body{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  overflow:hidden;
+}
+
+button{
+  font:inherit;
+  border:0;
+  appearance:none;
+  -webkit-appearance:none;
+  background:none;
+  color:inherit;
+  padding:0;
+  margin:0;
+}
+
+.app{
+  width:100%;
+  max-width:430px;
+  height:100svh;
+  min-height:0;
+  overflow:hidden;
+  padding:calc(var(--screen-top) + env(safe-area-inset-top)) var(--screen-x) calc(var(--screen-bottom) + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  background:var(--surface-page-base);
+}
+
+/* Header */
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:var(--gap-4);
+}
+
+.header-identity{
+  min-width:0;
+  padding-top:1px;
+  cursor:pointer;
+}
+
+.header-asset{
+  display:flex;
+  align-items:center;
+  gap:var(--asset-arrow-gap);
+  color:var(--text-primary);
+  font-size:var(--fs-asset);
+  line-height:1.04;
+  font-weight:var(--fw-bold);
+  letter-spacing:-.055em;
+}
+
+.header-asset__arrow{
+  color:var(--text-tertiary);
+  font-weight:var(--fw-semibold);
+  transform:translateY(-1px);
+}
+
+.header-direction{
+  margin-top:var(--gap-3);
+  color:var(--long);
+  font-size:var(--fs-meta);
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+.utility-action{
+  width:var(--action-size-md);
+  height:var(--action-size-md);
+  display:grid;
+  place-items:center;
+  border:var(--action-border);
+  border-radius:var(--action-radius-md);
+  background:var(--action-bg);
+  color:var(--action-color);
+  font-size:var(--action-font-size);
+  font-weight:var(--fw-medium);
+  flex:0 0 auto;
+  appearance:none;
+  cursor:pointer;
+}
+
+.utility-action--header{
+  width:var(--header-action-size);
+  height:var(--header-action-size);
+  border-radius:var(--header-action-radius);
+}
+
+.utility-action:active{
+  transform:scale(.98);
+  background:var(--surface-key-active);
+}
+
+/* Tap Copy Feedback */
+.copy-flash{
+  animation:copyFlash .42s ease-out;
+}
+
+@keyframes copyFlash{
+  0%{opacity:1}
+  38%{opacity:.42}
+  100%{opacity:1}
+}
+
+/* Hero */
+.hero{
+  margin-top:var(--gap-6);
+  min-width:0;
+  flex:0 0 auto;
+}
+
+.hero-number{
+  width:100%;
+  min-height:var(--hero-number-box-h);
+  max-inline-size:100%;
+  display:flex;
+  align-items:flex-end;
+  color:var(--text-primary);
+  font-size:var(--fs-hero);
+  line-height:.9;
+  font-weight:var(--fw-bold);
+  letter-spacing:-.068em;
+  white-space:nowrap;
+  overflow:visible;
+  font-variant-numeric:tabular-nums;
+  text-rendering:geometricPrecision;
+}
+
+.hero-number[data-scale="compact"]{
+  font-size:clamp(64px, 18.5vw, 88px);
+  line-height:.91;
+  letter-spacing:-.058em;
+}
+
+.hero-number[data-scale="dense"]{
+  font-size:clamp(54px, 14.9vw, 72px);
+  line-height:.93;
+  letter-spacing:-.043em;
+}
+
+.hero-number[data-scale="micro"]{
+  font-size:clamp(44px, 11.8vw, 56px);
+  line-height:.96;
+  letter-spacing:-.028em;
+}
+
+.hero-number[data-scale="compact-token"]{
+  font-size:clamp(74px, 21vw, 90px);
+  line-height:.9;
+  letter-spacing:-.04em;
+}
+
+.hero-number[data-density="wide"][data-scale="compact"]{
+  font-size:clamp(60px, 17.2vw, 82px);
+}
+
+.hero-number[data-density="wide"][data-scale="dense"]{
+  font-size:clamp(50px, 13.8vw, 68px);
+}
+
+.hero-number[data-density="wide"][data-scale="micro"]{
+  font-size:clamp(42px, 11.1vw, 54px);
+}
+
+.hero-unit{
+  margin-top:var(--gap-4);
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta);
+  line-height:1;
+  font-weight:var(--fw-medium);
+  letter-spacing:-.005em;
+}
+
+.hero-footer{
+  margin-top:var(--gap-6);
+  padding:var(--hero-footer-pad-y) 0 calc(var(--hero-footer-pad-y) - 2px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--hero-footer-gap);
+  border-top:var(--hero-separator);
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta);
+  line-height:1.15;
+  font-weight:var(--fw-medium);
+}
+
+.hero-footer__metric{
+  min-width:0;
+  flex:1 1 auto;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.hero-footer__metric strong{
+  color:var(--text-primary);
+  font-weight:var(--fw-semibold);
+  font-variant-numeric:tabular-nums;
+}
+
+.hero-footer__action{
+  flex:0 0 auto;
+  white-space:nowrap;
+  color:var(--text-secondary);
+  font-weight:var(--fw-medium);
+  letter-spacing:-.005em;
+}
+
+.hero-footer__action[data-state="ready"]{
+  color:var(--text-primary);
+}
+
+.hero-footer__action[data-state="invalid"]{
+  color:var(--short);
+  opacity:.88;
+}
+
+/* Rows */
+.row-group{
+  margin-top:var(--gap-6);
+  border-top:var(--divider-section);
+  flex:0 0 auto;
+}
+
+.row-group + .row-group{
+  margin-top:var(--gap-6);
+}
+
+.row{
+  min-height:60px;
+  padding:var(--row-pad-y) 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap-5);
+  border-bottom:var(--divider-row);
+  cursor:pointer;
+}
+
+.row:active,
+.contract-row:active{
+  opacity:.74;
+}
+
+.row-main,
+.contract-main{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.row-label,
+.contract-title{
+  color:var(--text-primary);
+  font-size:var(--fs-row);
+  line-height:1.05;
+  font-weight:var(--fw-medium);
+  letter-spacing:-.025em;
+}
+
+.row-meta,
+.contract-meta{
+  margin-top:var(--gap-2);
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta-xs);
+  line-height:1;
+  font-weight:var(--fw-medium);
+  letter-spacing:-.01em;
+}
+
+.row-meta{
+  text-transform:none;
+}
+
+.row-value,
+.contract-value{
+  margin-left:auto;
+  flex:0 1 var(--value-column-w);
+  min-width:var(--value-column-w-compact);
+  max-width:var(--value-column-w);
+  color:var(--text-primary);
+  font-size:var(--fs-row);
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  white-space:nowrap;
+  text-align:right;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Contract Row */
+.contract-row{
+  margin-top:var(--gap-6);
+  min-height:58px;
+  padding:var(--gap-4) 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap-5);
+  border-top:var(--divider-section);
+  border-bottom:var(--divider-row);
+  cursor:pointer;
+}
+
+/* Layout */
+.spacer{
+  flex:1 1 auto;
+  min-height:var(--gap-4);
+}
+
+/* Navigation */
+.bottom-nav{
+  width:var(--nav-w);
+  height:var(--nav-h);
+  margin:0 auto;
+  padding:4px;
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  align-items:center;
+  border:var(--divider-nav);
+  border-radius:999px;
+  background:var(--surface-nav);
+  box-shadow:var(--surface-nav-shadow);
+}
+
+.nav-item{
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:999px;
+  color:var(--text-tertiary);
+  font-size:11px;
+  font-weight:var(--fw-medium);
+  letter-spacing:-.012em;
+  opacity:.72;
+}
+
+.nav-item:active{
+  opacity:.58;
+}
+
+
+.nav-item.active{
+  color:var(--text-primary);
+  background:var(--surface-active);
+  box-shadow:inset 0 0 0 1px var(--surface-active-border);
+  font-weight:var(--fw-semibold);
+  opacity:1;
+}
+
+/* Modal */
+/* ─── Shared Sheet System ─── */
+.sheet-layer{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  background:var(--surface-backdrop);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s var(--sheet-ease-out);
+  will-change:opacity;
+}
+
+.sheet-layer.is-closing{
+  pointer-events:none;
+}
+
+.sheet-layer.is-dragging{
+  transition:none;
+}
+
+.sheet-layer.is-dragging .sheet-base{
+  transition:none;
+}
+
+.sheet-layer.is-open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.sheet-base{
+  width:100%;
+  max-width:406px;
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid rgba(255,255,255,.10);
+  border-left:var(--divider-modal);
+  border-right:var(--divider-modal);
+  border-radius:var(--modal-radius) var(--modal-radius) 0 0;
+  background:var(--surface-modal);
+  box-shadow:0 -2px 40px rgba(0,0,0,.5);
+  overflow:hidden;
+  transform:var(--sheet-closed-transform);
+  transition:transform .34s var(--sheet-ease-out);
+  will-change:transform;
+  contain:layout paint;
+}
+
+.sheet-layer.is-open .sheet-base{
+  transform:var(--sheet-open-transform);
+}
+
+.sheet-grip-zone{
+  min-height:var(--modal-grip-zone-h);
+  display:grid;
+  place-items:center;
+  touch-action:none;
+  cursor:grab;
+  flex-shrink:0;
+}
+
+.sheet-grip{
+  width:var(--modal-handle-w);
+  height:var(--modal-handle-h);
+  border-radius:999px;
+  background:var(--text-tertiary);
+  opacity:var(--modal-handle-opacity);
+  transition:opacity .15s ease;
+}
+
+.sheet-grip-zone:hover .sheet-grip{
+  opacity:var(--modal-handle-opacity-active);
+}
+
+/* Input sheet specifics */
+.modal-sheet,
+.contract-sheet{
+  max-height:calc(100svh - var(--sheet-input-top));
+}
+
+.modal-body{
+  flex:1;
+  min-height:0;
+  padding:0 var(--modal-pad-x) var(--modal-pad-bottom);
+  display:flex;
+  flex-direction:column;
+}
+
+/* Details sheet specifics */
+.details-sheet{
+  max-height:calc(100svh - var(--sheet-details-top));
+}
+
+.modal-context{
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta-xs);
+  font-weight:var(--fw-semibold);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.modal-input-display{
+  min-height:58px;
+  display:flex;
+  align-items:baseline;
+  width:100%;
+  font-size:var(--fs-modal-value);
+  line-height:.88;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:pointer;
+}
+
+.modal-input-prefix{
+  color:var(--text-secondary);
+  font-size:.52em;
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  letter-spacing:-.02em;
+  margin-right:3px;
+  transform:translateY(-.1em);
+  flex-shrink:0;
+}
+
+.modal-input-prefix:empty{
+  display:none;
+}
+
+.modal-input-number{
+  color:var(--text-primary);
+  font-weight:var(--fw-bold);
+  letter-spacing:-.09em;
+  font-variant-numeric:tabular-nums;
+}
+
+.modal-input-cursor{
+  width:2px;
+  height:.72em;
+  margin-left:4px;
+  border-radius:999px;
+  background:var(--text-primary);
+  transform:translateY(-.05em);
+  flex-shrink:0;
+  animation:cursorBlink 1s steps(2,start) infinite;
+}
+
+@keyframes cursorBlink{
+  0%,45%{opacity:1}
+  46%,100%{opacity:.15}
+}
+
+.modal-input-suffix{
+  color:var(--text-secondary);
+  font-size:.52em;
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  letter-spacing:-.02em;
+  margin-left:6px;
+  transform:translateY(-.1em);
+  flex-shrink:0;
+}
+
+.modal-input-suffix:empty{
+  display:none;
+}
+
+/* Tabs — underline variant */
+.modal-tabs{
+  height:var(--modal-tab-h);
+  margin-top:var(--gap-4);
+  display:flex;
+  align-items:stretch;
+  border-top:var(--divider-row);
+  border-bottom:var(--divider-row);
+}
+
+.modal-tab{
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:0 11px;
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta);
+  font-weight:var(--fw-medium);
+  letter-spacing:-.01em;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:color .15s ease;
+}
+
+.modal-tab:active{
+  opacity:.6;
+}
+
+.modal-tab.is-active{
+  color:var(--text-primary);
+  font-weight:var(--fw-semibold);
+}
+
+.modal-tab.is-active::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:11px;
+  right:11px;
+  height:2px;
+  border-radius:2px 2px 0 0;
+  background:var(--text-primary);
+  opacity:.9;
+}
+
+/* Numpad */
+.numpad{
+  margin-top:var(--gap-3);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:var(--gap-2);
+}
+
+.key{
+  height:var(--modal-key-h);
+  display:grid;
+  place-items:center;
+  border:1px solid var(--surface-key-border);
+  border-radius:var(--modal-key-radius);
+  background:var(--surface-key);
+  color:var(--text-primary);
+  font-size:var(--fs-key);
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  letter-spacing:-.045em;
+  appearance:none;
+  cursor:pointer;
+  transition:background .1s ease, transform .1s ease, box-shadow .1s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.key:active{
+  background:var(--surface-key-active);
+  transform:scale(.975);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.3);
+}
+
+.key--muted{
+  color:var(--text-secondary);
+  font-size:var(--fs-key-muted);
+  font-weight:var(--fw-medium);
+}
+
+.key--delete{
+  color:var(--text-secondary);
+  font-size:var(--fs-key-delete);
+  font-weight:var(--fw-medium);
+}
+
+.key--delete:active{
+  color:var(--text-primary);
+}
+
+
+
+.hero-footer__action.is-disabled{
+  pointer-events:none;
+}
+
+.hero-footer__action.is-disabled:not([data-state="invalid"]):not([data-state="incomplete"]){
+  color:var(--text-tertiary);
+}
+
+/* Sheet / Control / List Primitives */
+.sheet-size--search{
+  height:var(--sheet-search-h);
+  max-height:calc(100svh - var(--sheet-peek-top));
+}
+
+.sheet-layer.is-expanded .sheet-size--search{
+  height:var(--sheet-full-h);
+  max-width:430px;
+  max-height:var(--sheet-full-h);
+  border-radius:0;
+  border-top:0;
+}
+
+.sheet-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:0 var(--modal-pad-x) var(--modal-pad-bottom);
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+
+.sheet-header{
+  margin-bottom:var(--gap-5);
+}
+
+.sheet-title{
+  color:var(--text-primary);
+  font-size:var(--fs-asset);
+  line-height:1;
+  font-weight:var(--fw-bold);
+  letter-spacing:-.055em;
+}
+
+.sheet-sub{
+  margin-top:var(--gap-2);
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta);
+  line-height:1.25;
+  font-weight:var(--fw-medium);
+}
+
+.control-field{
+  height:var(--control-h);
+  margin-bottom:var(--gap-5);
+  display:flex;
+  align-items:center;
+  gap:var(--gap-3);
+  padding:0 var(--gap-4);
+  border:var(--divider-control);
+  border-radius:var(--control-radius);
+  background:var(--surface-control);
+}
+
+.control-icon{
+  color:var(--text-tertiary);
+  font-size:17px;
+  line-height:1;
+  flex:0 0 auto;
+  transform:translateY(-1px);
+}
+
+.control-input{
+  min-width:0;
+  width:100%;
+  height:100%;
+  border:0;
+  outline:none;
+  background:transparent;
+  color:var(--text-primary);
+  font:inherit;
+  font-size:var(--fs-row);
+  font-weight:var(--fw-medium);
+  letter-spacing:-.03em;
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:none;
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+.control-input::placeholder{
+  color:var(--text-tertiary);
+}
+
+.control-input::-webkit-search-decoration,
+.control-input::-webkit-search-cancel-button,
+.control-input::-webkit-search-results-button,
+.control-input::-webkit-search-results-decoration{
+  display:none;
+}
+
+.sheet-tabs{
+  margin-top:0;
+  margin-bottom:var(--gap-4);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.sheet-tabs::-webkit-scrollbar{
+  display:none;
+}
+
+.row-list{
+  display:flex;
+  flex-direction:column;
+}
+
+.row-section-label{
+  padding:var(--gap-6) 0 var(--gap-2);
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta-xs);
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.row-list .row-section-label:first-child{
+  padding-top:0;
+}
+
+.row--button{
+  width:100%;
+  text-align:left;
+}
+
+/* ─── Details Sheet ─── */
+.details-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:0 var(--modal-pad-x) var(--modal-pad-bottom);
+  -webkit-overflow-scrolling:touch;
+}
+
+.details-title{
+  color:var(--text-primary);
+  font-size:var(--fs-asset);
+  font-weight:var(--fw-bold);
+  letter-spacing:-.04em;
+  margin-bottom:var(--gap-1);
+}
+
+.details-sub{
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta);
+  font-weight:var(--fw-medium);
+  letter-spacing:.01em;
+  margin-bottom:var(--details-section-gap);
+}
+
+.details-group{
+  margin-bottom:var(--details-section-gap);
+}
+
+.details-group:last-child{
+  margin-bottom:0;
+}
+
+.details-group-label{
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta-xs);
+  font-weight:var(--fw-semibold);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  margin-bottom:var(--gap-2);
+}
+
+.details-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:var(--gap-5);
+  padding:15px 0;
+  border-bottom:var(--hero-separator-soft);
+  min-width:0;
+}
+
+.details-row__label{
+  min-width:0;
+  color:var(--text-primary);
+  font-size:var(--fs-row);
+  font-weight:var(--fw-medium);
+  letter-spacing:-.03em;
+}
+
+.details-row__value{
+  min-width:0;
+  flex:0 1 var(--value-column-w);
+  max-width:var(--value-column-w);
+  color:var(--text-primary);
+  font-size:var(--fs-row);
+  font-weight:var(--fw-semibold);
+  white-space:nowrap;
+  text-align:right;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.025em;
+}
+
+.details-row__value.is-invalid{
+  color:var(--short);
+}
+
+[data-copy-source]{
+  cursor:pointer;
+  touch-action:manipulation;
+}
+/* Settings View System */
+.calc-view[hidden],
+.settings-view[hidden]{
+  display:none;
+}
+
+.settings-view{
+  min-width:0;
+  flex:0 0 auto;
+}
+
+.settings-header{
+  margin-top:1px;
+}
+
+.settings-title{
+  color:var(--text-primary);
+  font-size:var(--fs-asset);
+  line-height:1.04;
+  font-weight:var(--fw-bold);
+  letter-spacing:-.055em;
+}
+
+.settings-section-header{
+  margin-top:var(--gap-3);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap-4);
+}
+
+.settings-sub{
+  color:var(--text-tertiary);
+  font-size:var(--fs-meta);
+  line-height:1;
+  font-weight:var(--fw-semibold);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.settings-section-reset{
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  color:var(--text-tertiary);
+  font-size:14px;
+  line-height:1;
+  font-weight:var(--fw-medium);
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  cursor:pointer;
+}
+
+.settings-section-reset:active{
+  color:var(--text-secondary);
+  background:var(--surface-key-active);
+  transform:scale(.98);
+}
+
+.settings-view .row-group{
+  margin-top:var(--gap-6);
+}
+
+/* Settings sheet uses the shared Modal System but owns separate state. */
+.settings-sheet{
+  max-height:calc(100svh - var(--sheet-input-top));
+}
+
+.settings-section-header--standalone{
+  margin-top:var(--gap-7);
+}
+
+.legal-sheet{
+  height:min(var(--sheet-info-h), calc(100svh - var(--sheet-input-top)));
+  max-height:calc(100svh - var(--sheet-input-top));
+}
+
+.legal-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  padding:0 var(--modal-pad-x) var(--modal-pad-bottom);
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+
+.legal-title{
+  color:var(--text-primary);
+  font-size:var(--fs-asset);
+  line-height:1;
+  font-weight:var(--fw-bold);
+  letter-spacing:-.055em;
+  margin-bottom:var(--gap-7);
+}
+
+.legal-section{
+  margin-bottom:var(--gap-7);
+}
+
+.legal-section:last-child{
+  margin-bottom:0;
+}
+
+.legal-section-title{
+  color:var(--text-primary);
+  font-size:var(--fs-row);
+  line-height:1.05;
+  font-weight:var(--fw-semibold);
+  letter-spacing:-.03em;
+  margin-bottom:var(--gap-3);
+}
+
+.legal-section-copy{
+  color:var(--text-secondary);
+  font-size:var(--fs-row);
+  line-height:1.42;
+  font-weight:var(--fw-medium);
+  letter-spacing:-.025em;
+}
+
+.legal-section-copy p{
+  margin:0;
+}
+
+/* Responsive */
+@media (max-height:820px){
+  :root{
+    --screen-top:28px;
+    --screen-x:24px;
+    --fs-hero:84px;
+    --hero-number-box-h:80px;
+    --fs-modal-value:46px;
+    --modal-key-h:54px;
+    --gap-6:18px;
+    --gap-7:22px;
+    --row-pad-y:10px;
+    --value-column-w:118px;
+    --value-column-w-compact:104px;
+    --details-section-gap:26px;
+    --sheet-info-h:500px;
+  }
+
+  .row{
+    min-height:54px;
+  }
+
+  .hero-footer{
+    --hero-footer-pad-y:12px;
+  }
+
+  .row-group + .row-group{
+    margin-top:18px;
+  }
+
+  .contract-row{
+    margin-top:18px;
+    padding:13px 0;
+    min-height:54px;
+  }
+
+  .bottom-nav{
+    height:48px;
+    flex:0 0 auto;
+  }
+
+  .nav-item{
+    height:40px;
+  }
+}
+
+@media (max-height:740px){
+  :root{
+    --screen-top:24px;
+    --screen-bottom:16px;
+    --screen-x:22px;
+    --fs-hero:78px;
+    --hero-number-box-h:74px;
+    --fs-asset:18px;
+    --fs-row:15px;
+    --fs-modal-value:46px;
+    --fs-key:22px;
+    --fs-key-muted:18px;
+    --fs-key-delete:20px;
+    --modal-key-h:50px;
+    --modal-pad-x:20px;
+    --modal-pad-bottom:14px;
+    --gap-6:14px;
+    --gap-7:18px;
+    --row-pad-y:9px;
+    --value-column-w:108px;
+    --value-column-w-compact:96px;
+    --details-section-gap:22px;
+    --sheet-info-h:460px;
+  }
+
+  .header-direction{
+    margin-top:10px;
+  }
+
+  .row{
+    min-height:50px;
+  }
+
+  .row-meta{
+    margin-top:6px;
+  }
+
+  .contract-row{
+    margin-top:14px;
+    padding:12px 0;
+    min-height:50px;
+  }
+
+  .spacer{
+    min-height:8px;
+  }
+
+  .bottom-nav{
+    height:46px;
+  }
+
+  .nav-item{
+    height:38px;
+    font-size:10.5px;
+  }
+
+  .numpad{
+    margin-top:var(--gap-4);
+  }
+}
+</style>
+</head>
+<body>
+  <main class="app" aria-label="Exit Line Calculator Home">
+    <header class="header calc-view" data-calc-view>
+      <div class="header-identity" aria-label="Change asset">
+        <div class="header-asset" data-header-asset>Select Asset <span class="header-asset__arrow">›</span></div>
+        <div class="header-direction" aria-label="Toggle direction">Long</div>
+      </div>
+      <button class="utility-action utility-action--header" type="button" aria-label="Reset calculator" data-reset>↺</button>
+    </header>
+
+    <section class="hero calc-view" data-calc-view aria-label="Position size">
+      <div class="hero-number" data-hero-number data-copy-source="hero">0.00</div>
+      <div class="hero-unit">Lots</div>
+      <div class="hero-footer" aria-label="Position details summary">
+        <span class="hero-footer__metric"><strong data-position-value data-copy-source="calc-position-value">$0</strong> Position Value</span>
+        <span class="hero-footer__action is-disabled">Position Details ›</span>
+      </div>
+    </section>
+
+    <section class="row-group calc-view" data-calc-view aria-label="Trade inputs">
+      <div class="row" role="button" tabindex="0" data-field="entry">
+        <div class="row-main">
+          <div class="row-label">Entry</div>
+          <div class="row-meta">Market Price</div>
+        </div>
+        <div class="row-value" data-value="entry"></div>
+      </div>
+
+      <div class="row" role="button" tabindex="0" data-field="stop">
+        <div class="row-main">
+          <div class="row-label">Stop Loss</div>
+          <div class="row-meta" data-stop-meta>Stop Loss</div>
+        </div>
+        <div class="row-value" data-value="stop"></div>
+      </div>
+
+      <div class="row" role="button" tabindex="0" data-field="risk">
+        <div class="row-main">
+          <div class="row-label">Risk</div>
+          <div class="row-meta" data-risk-meta>Max Loss</div>
+        </div>
+        <div class="row-value" data-value="risk"></div>
+      </div>
+    </section>
+
+    <section class="row-group calc-view" data-calc-view aria-label="Account setup">
+      <div class="row" role="button" tabindex="0" data-field="balance">
+        <div class="row-main">
+          <div class="row-label">Balance</div>
+          <div class="row-meta">Account Size</div>
+        </div>
+        <div class="row-value" data-value="balance"></div>
+      </div>
+
+      <div class="row" role="button" tabindex="0" data-field="leverage">
+        <div class="row-main">
+          <div class="row-label">Leverage</div>
+          <div class="row-meta">Margin Multiplier</div>
+        </div>
+        <div class="row-value" data-value="leverage"></div>
+      </div>
+    </section>
+
+    <div class="contract-row calc-view" data-calc-view role="button" tabindex="0" aria-label="Contract settings" data-field="contract">
+      <span class="contract-main">
+        <span class="contract-title" data-contract-title>Contract Size</span>
+        <span class="contract-meta" data-contract-meta>Instrument Setup</span>
+      </span>
+      <span class="contract-value" data-value="contract"></span>
+    </div>
+
+
+    <section class="settings-view" data-settings-view hidden aria-label="Settings">
+      <div class="settings-header">
+        <div class="settings-title">Settings</div>
+        <div class="settings-section-header">
+          <div class="settings-sub">Trading Defaults</div>
+          <button class="settings-section-reset" type="button" aria-label="Reset trading defaults" data-settings-reset>↺</button>
+        </div>
+      </div>
+
+      <section class="row-group" aria-label="Trading defaults">
+        <div class="row" role="button" tabindex="0" data-settings-field="balance">
+          <div class="row-main">
+            <div class="row-label">Balance</div>
+            <div class="row-meta">Account Size</div>
+          </div>
+          <div class="row-value" data-settings-value="balance"></div>
+        </div>
+
+        <div class="row" role="button" tabindex="0" data-settings-field="risk">
+          <div class="row-main">
+            <div class="row-label">Risk</div>
+            <div class="row-meta">Account Risk</div>
+          </div>
+          <div class="row-value" data-settings-value="risk"></div>
+        </div>
+
+        <div class="row" role="button" tabindex="0" data-settings-field="leverage">
+          <div class="row-main">
+            <div class="row-label">Leverage</div>
+            <div class="row-meta">Margin Multiplier</div>
+          </div>
+          <div class="row-value" data-settings-value="leverage"></div>
+        </div>
+      </section>
+
+      <div class="settings-section-header settings-section-header--standalone">
+        <div class="settings-sub">Legal</div>
+      </div>
+
+      <section class="row-group" aria-label="Legal">
+        <div class="row" role="button" tabindex="0" data-legal-open="disclaimer">
+          <div class="row-main">
+            <div class="row-label">Disclaimer</div>
+            <div class="row-meta">Risk Notice</div>
+          </div>
+          <div class="row-value row-value--chevron">›</div>
+        </div>
+
+        <div class="row" role="button" tabindex="0" data-legal-open="privacy">
+          <div class="row-main">
+            <div class="row-label">Privacy Policy</div>
+            <div class="row-meta">Data and Storage</div>
+          </div>
+          <div class="row-value row-value--chevron">›</div>
+        </div>
+      </section>
+
+      <div class="settings-section-header settings-section-header--standalone">
+        <div class="settings-sub">About</div>
+      </div>
+
+      <section class="row-group" aria-label="About">
+        <div class="row" aria-label="Version">
+          <div class="row-main">
+            <div class="row-label">Version</div>
+            <div class="row-meta">Current Release</div>
+          </div>
+          <div class="row-value">v1.0.0</div>
+        </div>
+      </section>
+    </section>
+
+    <div class="spacer" aria-hidden="true"></div>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-nav-view="calc">Calc</button>
+      <button class="nav-item" type="button" data-nav-view="settings">Settings</button>
+    </nav>
+  </main>
+
+  <div class="sheet-layer" data-modal aria-hidden="true">
+    <section class="sheet-base modal-sheet" role="dialog" aria-modal="true" aria-label="Input value">
+      <div class="sheet-grip-zone" data-close-modal>
+        <div class="sheet-grip" aria-hidden="true"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-context" data-modal-context>Entry</div>
+
+        <div class="modal-input-display" data-input-display aria-label="Current input value">
+          <span class="modal-input-prefix" data-input-prefix></span>
+          <span class="modal-input-number" data-input-number></span>
+          <span class="modal-input-cursor" aria-hidden="true"></span>
+          <span class="modal-input-suffix" data-input-suffix></span>
+        </div>
+
+        <div class="modal-tabs" aria-label="Input fields">
+          <div class="modal-tab" data-tab="entry">Entry</div>
+          <div class="modal-tab" data-tab="stop">Stop</div>
+          <div class="modal-tab" data-tab="risk">Risk</div>
+          <div class="modal-tab" data-tab="balance">Balance</div>
+          <div class="modal-tab" data-tab="leverage">Leverage</div>
+        </div>
+
+        <div class="numpad" aria-label="Numeric keypad">
+          <button class="key" type="button" data-key="1">1</button>
+          <button class="key" type="button" data-key="2">2</button>
+          <button class="key" type="button" data-key="3">3</button>
+          <button class="key" type="button" data-key="4">4</button>
+          <button class="key" type="button" data-key="5">5</button>
+          <button class="key" type="button" data-key="6">6</button>
+          <button class="key" type="button" data-key="7">7</button>
+          <button class="key" type="button" data-key="8">8</button>
+          <button class="key" type="button" data-key="9">9</button>
+          <button class="key key--muted" type="button" data-key=".">.</button>
+          <button class="key" type="button" data-key="0">0</button>
+          <button class="key key--delete" type="button" data-key="back">⌫</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet-layer" data-contract-modal aria-hidden="true">
+    <section class="sheet-base contract-sheet" role="dialog" aria-modal="true" aria-label="Contract Size">
+      <div class="sheet-grip-zone" data-close-contract>
+        <div class="sheet-grip" aria-hidden="true"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-context">Contract Size</div>
+
+        <div class="modal-input-display" data-contract-input-display aria-label="Current contract size">
+          <span class="modal-input-prefix"></span>
+          <span class="modal-input-number" data-contract-input-number></span>
+          <span class="modal-input-cursor" aria-hidden="true"></span>
+          <span class="modal-input-suffix"></span>
+        </div>
+
+        <div data-contract-context>Size per lot / contract.</div>
+
+        <div class="numpad" aria-label="Contract size keypad">
+          <button class="key" type="button" data-contract-key="1">1</button>
+          <button class="key" type="button" data-contract-key="2">2</button>
+          <button class="key" type="button" data-contract-key="3">3</button>
+          <button class="key" type="button" data-contract-key="4">4</button>
+          <button class="key" type="button" data-contract-key="5">5</button>
+          <button class="key" type="button" data-contract-key="6">6</button>
+          <button class="key" type="button" data-contract-key="7">7</button>
+          <button class="key" type="button" data-contract-key="8">8</button>
+          <button class="key" type="button" data-contract-key="9">9</button>
+          <button class="key key--muted" type="button" data-contract-key="clear">C</button>
+          <button class="key" type="button" data-contract-key="0">0</button>
+          <button class="key key--delete" type="button" data-contract-key="back">⌫</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <div class="sheet-layer" data-settings-modal aria-hidden="true">
+    <section class="sheet-base settings-sheet" role="dialog" aria-modal="true" aria-label="Trading Defaults">
+      <div class="sheet-grip-zone" data-close-settings>
+        <div class="sheet-grip" aria-hidden="true"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-context" data-settings-modal-context>Balance</div>
+
+        <div class="modal-input-display" data-settings-input-display aria-label="Current default input value">
+          <span class="modal-input-prefix" data-settings-input-prefix></span>
+          <span class="modal-input-number" data-settings-input-number></span>
+          <span class="modal-input-cursor" aria-hidden="true"></span>
+          <span class="modal-input-suffix" data-settings-input-suffix></span>
+        </div>
+
+        <div class="modal-tabs" aria-label="Default input fields">
+          <div class="modal-tab" data-settings-tab="balance">Balance</div>
+          <div class="modal-tab" data-settings-tab="risk">Risk</div>
+          <div class="modal-tab" data-settings-tab="leverage">Leverage</div>
+        </div>
+
+        <div class="numpad" aria-label="Default input numeric keypad">
+          <button class="key" type="button" data-settings-key="1">1</button>
+          <button class="key" type="button" data-settings-key="2">2</button>
+          <button class="key" type="button" data-settings-key="3">3</button>
+          <button class="key" type="button" data-settings-key="4">4</button>
+          <button class="key" type="button" data-settings-key="5">5</button>
+          <button class="key" type="button" data-settings-key="6">6</button>
+          <button class="key" type="button" data-settings-key="7">7</button>
+          <button class="key" type="button" data-settings-key="8">8</button>
+          <button class="key" type="button" data-settings-key="9">9</button>
+          <button class="key key--muted" type="button" data-settings-key=".">.</button>
+          <button class="key" type="button" data-settings-key="0">0</button>
+          <button class="key key--delete" type="button" data-settings-key="back">⌫</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet-layer" data-legal-modal aria-hidden="true">
+    <section class="sheet-base legal-sheet" role="dialog" aria-modal="true" aria-label="Legal">
+      <div class="sheet-grip-zone" data-close-legal>
+        <div class="sheet-grip" aria-hidden="true"></div>
+      </div>
+      <div class="legal-body">
+        <div class="legal-title" data-legal-title>Disclaimer</div>
+        <div data-legal-copy></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet-layer" data-search aria-hidden="true">
+    <section class="sheet-base sheet-size--search" data-search-sheet role="dialog" aria-modal="true" aria-label="Asset">
+      <div class="sheet-grip-zone" data-close-search>
+        <div class="sheet-grip" aria-hidden="true"></div>
+      </div>
+
+      <div class="sheet-body" data-search-body>
+        <div class="sheet-header">
+          <div class="sheet-title">Asset</div>
+          <div class="sheet-sub">Select an asset to set entry price.</div>
+        </div>
+
+        <label class="control-field" aria-label="Search assets">
+          <span class="control-icon" aria-hidden="true">⌕</span>
+          <input class="control-input" type="search" inputmode="search" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" name="xl_asset_lookup_57h" enterkeyhint="search" placeholder="Search assets" data-search-input />
+        </label>
+
+        <div class="modal-tabs sheet-tabs" aria-label="Markets">
+          <button class="modal-tab is-active" type="button" data-market-tab="forex">Forex</button>
+          <button class="modal-tab" type="button" data-market-tab="crypto">Crypto</button>
+          <button class="modal-tab" type="button" data-market-tab="stocks">Stocks</button>
+          <button class="modal-tab" type="button" data-market-tab="indices">Indices</button>
+          <button class="modal-tab" type="button" data-market-tab="commodities">Commodities</button>
+        </div>
+
+        <div class="row-list" data-search-list></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet-layer" data-details aria-hidden="true">
+    <section class="sheet-base details-sheet" role="dialog" aria-modal="true" aria-label="Position Details">
+      <div class="sheet-grip-zone" data-close-details>
+        <div class="sheet-grip" aria-hidden="true"></div>
+      </div>
+      <div class="details-body">
+
+        <div class="details-title" data-details-title>Position Details</div>
+        <div class="details-sub" data-details-sub>EUR / USD · Long · 10x</div>
+
+        <div class="details-group">
+          <div class="details-row">
+            <span class="details-row__label" data-details-unit>Lots</span>
+            <span class="details-row__value" data-details-quantity data-copy-source="details-quantity">1.09</span>
+          </div>
+          <div class="details-row">
+            <span class="details-row__label">Position Value</span>
+            <span class="details-row__value" data-details-position-value data-copy-source="details-position-value">$117,848</span>
+          </div>
+        </div>
+
+        <div class="details-group">
+          <div class="details-group-label">Exposure</div>
+          <div class="details-row">
+            <span class="details-row__label">Margin Required</span>
+            <span class="details-row__value" data-details-margin>$11,785</span>
+          </div>
+          <div class="details-row">
+            <span class="details-row__label">Margin Exposure</span>
+            <span class="details-row__value" data-details-margin-exposure>47.14%</span>
+          </div>
+        </div>
+
+        <div class="details-group">
+          <div class="details-group-label">Risk</div>
+          <div class="details-row">
+            <span class="details-row__label">Max Loss</span>
+            <span class="details-row__value" data-details-max-loss>$250</span>
+          </div>
+          <div class="details-row">
+            <span class="details-row__label">Account Risk</span>
+            <span class="details-row__value" data-details-account-risk>1.00%</span>
+          </div>
+          <div class="details-row">
+            <span class="details-row__label">Stop Loss</span>
+            <span class="details-row__value" data-details-stop-distance data-copy-source="details-stop-loss">0.21%</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  /*
+    Exit Line Pass 61N — Crypto Custom Entry
+    Scope: add the same manual/custom entry row to the default Crypto search view.
+    - No visual system overrides.
+    - Keeps calculation engine unchanged.
+    - Manual Crypto opens with blank Entry and standard crypto sizing rules.
+  */
+  /* ============================================================
+     CONFIG SYSTEM
+     Markets, field constants, stop/risk modes, asset specs and catalog.
+     No UI rendering or DOM mutation belongs in this section.
+     ============================================================ */
+
+  const FIELD = {
+    ENTRY: "entry",
+    STOP: "stop",
+    RISK: "risk",
+    BALANCE: "balance",
+    LEVERAGE: "leverage",
+    CONTRACT: "contract"
+  };
+
+  const MARKET = {
+    MANUAL: "manual",
+    FOREX: "forex",
+    CRYPTO: "crypto",
+    INDICES: "indices",
+    COMMODITIES: "commodities",
+    STOCKS: "stocks"
+  };
+
+  const STOP_MODE = {
+    PRICE: "price",
+    PERCENT: "percent",
+    PIPS: "pips",
+    POINTS: "points"
+  };
+
+  const RISK_MODE = {
+    AMOUNT: "amount",
+    PERCENT: "percent"
+  };
+
+  const FOREX_LOT_SIZES = [100000, 10000, 1000];
+
+  const BROKER_PRESET = {
+    GENERIC_CFD: "genericCFD"
+  };
+
+  const ACTIVE_BROKER_PRESET = BROKER_PRESET.GENERIC_CFD;
+
+  const INSTRUMENT_RULE_PRESETS = {
+    genericCFD: {
+      defaults: {
+        forex: { qtyStep: 0.01, minQty: 0.01, minNotional: 0 },
+        crypto: { contractSize: 1, qtyStep: 0.0001, minQty: 0.0001, minNotional: 5 },
+        stock: { contractSize: 1, qtyStep: 1, minQty: 1, minNotional: 1, quantityDecimals: 0 },
+        index: { contractSize: 1, qtyStep: 0.01, minQty: 0.01, minNotional: 0, tickSize: 0.1 },
+        commodity: { qtyStep: 0.01, minQty: 0.01, minNotional: 0 }
+      },
+      instruments: {
+        "BTC / USDT": { tickSize: 0.1, qtyStep: 0.001, minQty: 0.001, minNotional: 5, quantityDecimals: 3 },
+        "ETH / USDT": { tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 5, quantityDecimals: 2 },
+        "BNB / USDT": { tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 5, quantityDecimals: 2 },
+        "SOL / USDT": { tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 5, quantityDecimals: 2 },
+        "XRP / USDT": { tickSize: 0.0001, qtyStep: 1, minQty: 1, minNotional: 5, quantityDecimals: 0 },
+        "DOGE / USDT": { tickSize: 0.00001, qtyStep: 1, minQty: 1, minNotional: 5, quantityDecimals: 0 },
+        "SHIB / USDT": { tickSize: 0.000001, qtyStep: 100000, minQty: 100000, minNotional: 5, quantityDecimals: 0 },
+        "US30": { contractSize: 1, tickSize: 0.1, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD" },
+        "US100": { contractSize: 1, tickSize: 0.1, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD" },
+        "US500": { contractSize: 1, tickSize: 0.1, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD" },
+        "DAX40": { contractSize: 1, tickSize: 0.1, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "EUR" },
+        "XAU / USD": { contractSize: 100, tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD", priceDecimals: 2 },
+        "XAG / USD": { contractSize: 5000, tickSize: 0.001, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD", priceDecimals: 3 },
+        "WTI": { contractSize: 1000, tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD" },
+        "BRENT": { contractSize: 1000, tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 0, quoteCurrency: "USD" }
+      }
+    }
+  };
+
+  const specBase = {
+    forex: { market: MARKET.FOREX, calcModel: "forex", qtyUnit: "Lots", contractSize: 100000, priceDecimals: 5, pipSize: 0.0001, tickSize: 0.00001, qtyStep: 0.01, minQty: 0.01, quantityDecimals: 2, stopModes: [STOP_MODE.PRICE, STOP_MODE.PIPS, STOP_MODE.PERCENT] },
+    jpy: { market: MARKET.FOREX, calcModel: "forex", qtyUnit: "Lots", contractSize: 100000, priceDecimals: 3, pipSize: 0.01, tickSize: 0.001, qtyStep: 0.01, minQty: 0.01, quantityDecimals: 2, stopModes: [STOP_MODE.PRICE, STOP_MODE.PIPS, STOP_MODE.PERCENT] },
+    crypto: { market: MARKET.CRYPTO, calcModel: "linear", qtyUnit: "Qty", contractSize: 1, quoteCurrency: "USDT", priceDecimals: 2, tickSize: 0.01, qtyStep: 0.0001, minQty: 0.0001, minNotional: 5, quantityDecimals: 4, stopModes: [STOP_MODE.PRICE, STOP_MODE.PERCENT] },
+    stock: { market: MARKET.STOCKS, calcModel: "linear", qtyUnit: "Shares", contractSize: 1, quoteCurrency: "USD", priceDecimals: 2, tickSize: 0.01, qtyStep: 0.01, minQty: 0.01, minNotional: 1, quantityDecimals: 2, stopModes: [STOP_MODE.PRICE, STOP_MODE.PERCENT] },
+    index: { market: MARKET.INDICES, calcModel: "linear", qtyUnit: "Contracts", contractSize: 1, quoteCurrency: "USD", priceDecimals: 2, tickSize: 0.01, pointSize: 1, qtyStep: 0.01, minQty: 0.01, quantityDecimals: 2, stopModes: [STOP_MODE.PRICE, STOP_MODE.POINTS, STOP_MODE.PERCENT] },
+    commodity: { market: MARKET.COMMODITIES, calcModel: "linear", qtyUnit: "Contracts", contractSize: 1, quoteCurrency: "USD", priceDecimals: 2, tickSize: 0.01, pointSize: 1, qtyStep: 0.01, minQty: 0.01, quantityDecimals: 2, stopModes: [STOP_MODE.PRICE, STOP_MODE.POINTS, STOP_MODE.PERCENT] }
+  };
+
+  const assetCatalog = [
+    { symbol:"EUR / USD", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"forex" },
+    { symbol:"GBP / USD", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"forex" },
+    { symbol:"USD / JPY", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"jpy" },
+    { symbol:"USD / CHF", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"forex" },
+    { symbol:"AUD / USD", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"forex" },
+    { symbol:"USD / CAD", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"forex" },
+    { symbol:"NZD / USD", market:MARKET.FOREX, meta:"Major pair", price:"", spec:"forex" },
+    { symbol:"EUR / GBP", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"forex" },
+    { symbol:"EUR / JPY", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"jpy" },
+    { symbol:"EUR / CHF", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"forex" },
+    { symbol:"EUR / AUD", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"forex" },
+    { symbol:"EUR / CAD", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"forex" },
+    { symbol:"GBP / JPY", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"jpy" },
+    { symbol:"GBP / CHF", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"forex" },
+    { symbol:"GBP / AUD", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"forex" },
+    { symbol:"AUD / JPY", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"jpy" },
+    { symbol:"CAD / JPY", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"jpy" },
+    { symbol:"CHF / JPY", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"jpy" },
+    { symbol:"NZD / JPY", market:MARKET.FOREX, meta:"Cross pair", price:"", spec:"jpy" },
+
+    { symbol:"BTC / USDT", market:MARKET.CRYPTO, meta:"Bitcoin", price:"67240", spec:"crypto" },
+    { symbol:"ETH / USDT", market:MARKET.CRYPTO, meta:"Ethereum", price:"3420", spec:"crypto" },
+    { symbol:"BNB / USDT", market:MARKET.CRYPTO, meta:"BNB", price:"610.20", spec:"crypto" },
+    { symbol:"SOL / USDT", market:MARKET.CRYPTO, meta:"Solana", price:"168.40", spec:"crypto" },
+    { symbol:"XRP / USDT", market:MARKET.CRYPTO, meta:"XRP", price:"0.621", spec:"crypto" },
+    { symbol:"DOGE / USDT", market:MARKET.CRYPTO, meta:"Dogecoin", price:"0.162", spec:"crypto" },
+    { symbol:"TON / USDT", market:MARKET.CRYPTO, meta:"Toncoin", price:"6.82", spec:"crypto" },
+    { symbol:"ADA / USDT", market:MARKET.CRYPTO, meta:"Cardano", price:"0.452", spec:"crypto" },
+    { symbol:"AVAX / USDT", market:MARKET.CRYPTO, meta:"Avalanche", price:"38.40", spec:"crypto" },
+    { symbol:"SHIB / USDT", market:MARKET.CRYPTO, meta:"Shiba Inu", price:"0.000024", spec:"crypto" },
+    { symbol:"TRX / USDT", market:MARKET.CRYPTO, meta:"TRON", price:"0.118", spec:"crypto" },
+    { symbol:"DOT / USDT", market:MARKET.CRYPTO, meta:"Polkadot", price:"7.12", spec:"crypto" },
+    { symbol:"LINK / USDT", market:MARKET.CRYPTO, meta:"Chainlink", price:"16.82", spec:"crypto" },
+    { symbol:"MATIC / USDT", market:MARKET.CRYPTO, meta:"Polygon", price:"0.728", spec:"crypto" },
+    { symbol:"BCH / USDT", market:MARKET.CRYPTO, meta:"Bitcoin Cash", price:"472.60", spec:"crypto" },
+    { symbol:"LTC / USDT", market:MARKET.CRYPTO, meta:"Litecoin", price:"84.30", spec:"crypto" },
+    { symbol:"UNI / USDT", market:MARKET.CRYPTO, meta:"Uniswap", price:"10.24", spec:"crypto" },
+    { symbol:"ICP / USDT", market:MARKET.CRYPTO, meta:"Internet Computer", price:"12.15", spec:"crypto" },
+    { symbol:"NEAR / USDT", market:MARKET.CRYPTO, meta:"NEAR", price:"7.01", spec:"crypto" },
+    { symbol:"APT / USDT", market:MARKET.CRYPTO, meta:"Aptos", price:"9.42", spec:"crypto" },
+
+    { symbol:"AAPL", display:"Apple", market:MARKET.STOCKS, meta:"AAPL", price:"", spec:"stock" },
+    { symbol:"MSFT", display:"Microsoft", market:MARKET.STOCKS, meta:"MSFT", price:"", spec:"stock" },
+    { symbol:"NVDA", display:"NVIDIA", market:MARKET.STOCKS, meta:"NVDA", price:"", spec:"stock" },
+    { symbol:"AMZN", display:"Amazon", market:MARKET.STOCKS, meta:"AMZN", price:"", spec:"stock" },
+    { symbol:"META", display:"Meta", market:MARKET.STOCKS, meta:"META", price:"", spec:"stock" },
+    { symbol:"GOOGL", display:"Alphabet", market:MARKET.STOCKS, meta:"GOOGL", price:"", spec:"stock" },
+    { symbol:"TSLA", display:"Tesla", market:MARKET.STOCKS, meta:"TSLA", price:"", spec:"stock" },
+    { symbol:"AMD", display:"AMD", market:MARKET.STOCKS, meta:"AMD", price:"", spec:"stock" },
+    { symbol:"PLTR", display:"Palantir", market:MARKET.STOCKS, meta:"PLTR", price:"", spec:"stock" },
+    { symbol:"COIN", display:"Coinbase", market:MARKET.STOCKS, meta:"COIN", price:"", spec:"stock" },
+    { symbol:"MSTR", display:"MicroStrategy", market:MARKET.STOCKS, meta:"MSTR", price:"", spec:"stock" },
+    { symbol:"NFLX", display:"Netflix", market:MARKET.STOCKS, meta:"NFLX", price:"", spec:"stock" },
+    { symbol:"UBER", display:"Uber", market:MARKET.STOCKS, meta:"UBER", price:"", spec:"stock" },
+    { symbol:"JPM", display:"JPMorgan Chase", market:MARKET.STOCKS, meta:"JPM", price:"", spec:"stock" },
+
+    { symbol:"US30", display:"Dow Jones", market:MARKET.INDICES, meta:"US30", price:"", spec:"index" },
+    { symbol:"US100", display:"Nasdaq 100", market:MARKET.INDICES, meta:"US100", price:"", spec:"index" },
+    { symbol:"US500", display:"S&P 500", market:MARKET.INDICES, meta:"US500", price:"", spec:"index" },
+    { symbol:"DAX40", display:"DAX", market:MARKET.INDICES, meta:"DAX40", price:"", spec:"index" },
+    { symbol:"GER40", display:"DAX", market:MARKET.INDICES, meta:"GER40", price:"", spec:"index" },
+    { symbol:"UK100", display:"FTSE 100", market:MARKET.INDICES, meta:"UK100", price:"", spec:"index" },
+    { symbol:"EU50", display:"Euro Stoxx 50", market:MARKET.INDICES, meta:"EU50", price:"", spec:"index" },
+    { symbol:"JPN225", display:"Nikkei 225", market:MARKET.INDICES, meta:"JPN225", price:"", spec:"index" },
+    { symbol:"HK50", display:"Hang Seng", market:MARKET.INDICES, meta:"HK50", price:"", spec:"index" },
+
+    { symbol:"XAU / USD", display:"Gold", market:MARKET.COMMODITIES, meta:"XAU / USD", price:"", spec:"commodity", contractSize:100 },
+    { symbol:"XAG / USD", display:"Silver", market:MARKET.COMMODITIES, meta:"XAG / USD", price:"", spec:"commodity", contractSize:5000, priceDecimals:3 },
+    { symbol:"WTI", display:"WTI Oil", market:MARKET.COMMODITIES, meta:"WTI", price:"", spec:"commodity", contractSize:1000 },
+    { symbol:"BRENT", display:"Brent Oil", market:MARKET.COMMODITIES, meta:"BRENT", price:"", spec:"commodity", contractSize:1000 },
+    { symbol:"NATGAS", display:"Natural Gas", market:MARKET.COMMODITIES, meta:"NATGAS", price:"", spec:"commodity", contractSize:10000 },
+    { symbol:"COPPER", display:"Copper", market:MARKET.COMMODITIES, meta:"COPPER", price:"", spec:"commodity", contractSize:25000 }
+  ];
+
+  const parseCurrencyPair = (symbol) => String(symbol || "").split("/").map(part => part.trim());
+
+  const rulePreset = () => INSTRUMENT_RULE_PRESETS[ACTIVE_BROKER_PRESET] || INSTRUMENT_RULE_PRESETS.genericCFD;
+
+  const applyInstrumentRules = (asset, baseSpec) => {
+    const preset = rulePreset();
+    const defaultRules = preset.defaults[asset.spec] || {};
+    const instrumentRules = preset.instruments[asset.symbol] || {};
+    const assetOverrides = {};
+    if (asset.contractSize) assetOverrides.contractSize = asset.contractSize;
+    if (asset.priceDecimals) assetOverrides.priceDecimals = asset.priceDecimals;
+    return { ...baseSpec, ...defaultRules, ...assetOverrides, ...instrumentRules };
+  };
+
+  const assetSpecs = assetCatalog.reduce((map, asset) => {
+    const baseSpec = { ...specBase[asset.spec] };
+    if (asset.market === MARKET.FOREX) {
+      const [baseCurrency, quoteCurrency] = parseCurrencyPair(asset.symbol);
+      baseSpec.baseCurrency = baseCurrency;
+      baseSpec.quoteCurrency = quoteCurrency;
+    }
+    map[asset.symbol] = applyInstrumentRules(asset, baseSpec);
+    if (!map[asset.symbol].tickSize) map[asset.symbol].tickSize = Number(`1e-${map[asset.symbol].priceDecimals || 2}`);
+    return map;
+  }, {});
+
+  const curatedAssetGroups = {
+    [MARKET.FOREX]: [
+      { label:"Majors", items:["EUR / USD","GBP / USD","USD / JPY","USD / CHF","AUD / USD","USD / CAD","NZD / USD"] },
+      { label:"Crosses", items:["EUR / GBP","EUR / JPY","EUR / CHF","EUR / AUD","EUR / CAD","GBP / JPY","GBP / CHF","GBP / AUD","AUD / JPY","CAD / JPY","CHF / JPY","NZD / JPY"] }
+    ],
+    [MARKET.INDICES]: [
+      { label:"US", items:["US100","US500","US30"] },
+      { label:"Europe", items:["GER40","UK100","EU50"] },
+      { label:"Asia", items:["JPN225","HK50"] }
+    ],
+    [MARKET.COMMODITIES]: [
+      { label:"Metals", items:["XAU / USD","XAG / USD"] },
+      { label:"Energy", items:["WTI","BRENT","NATGAS"] },
+      { label:"Industrial", items:["COPPER"] }
+    ],
+    [MARKET.STOCKS]: [
+      { label:"US Equities", items:["NVDA","AAPL","MSFT","AMZN","META","GOOGL","TSLA","AMD","PLTR","COIN","MSTR","NFLX","UBER","JPM"] }
+    ]
+  };
+
+  const customLabels = {
+    [MARKET.FOREX]:"Custom Forex Pair",
+    [MARKET.CRYPTO]:"Manual Crypto",
+    [MARKET.STOCKS]:"Custom Stock",
+    [MARKET.INDICES]:"Custom Index",
+    [MARKET.COMMODITIES]:"Custom Commodity"
+  };
+
+  const marketLabels = {
+    forex:"Forex",
+    crypto:"Crypto",
+    stocks:"Stocks",
+    indices:"Indices",
+    commodities:"Commodities"
+  };
+
+  const marketOrder = [MARKET.FOREX, MARKET.CRYPTO, MARKET.STOCKS, MARKET.INDICES, MARKET.COMMODITIES];
+
+  /* ============================================================
+     FX CONVERSION SYSTEM
+     Daily USD-based FX conversion rates for forex cross-pair pip value.
+     Fetches once per day on first app open, stores locally, and falls back
+     to static broker-neutral approximation rates when offline.
+     ============================================================ */
+
+  const FX_RATE_CACHE_KEY = "exitline.fxRates.usd.v1";
+  const FX_RATE_CACHE_DATE_KEY = "exitline.fxRatesDate.usd.v1";
+  const FX_RATE_SYMBOLS = ["EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD"];
+  const FX_RATE_ENDPOINTS = [
+    "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,JPY,CHF,CAD,AUD,NZD",
+    "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,CHF,CAD,AUD,NZD"
+  ];
+
+  const FX_FALLBACK_RATES_USD = {
+    EUR: 0.92,
+    GBP: 0.79,
+    JPY: 150,
+    CHF: 0.89,
+    CAD: 1.36,
+    AUD: 1.54,
+    NZD: 1.66
+  };
+
+  const fxRateState = {
+    rates: { ...FX_FALLBACK_RATES_USD },
+    date: "fallback",
+    source: "fallback",
+    loading: false
+  };
+
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+
+  const validUsdRateMap = (rates) => {
+    if (!rates || typeof rates !== "object") return false;
+    return FX_RATE_SYMBOLS.every(currency => Number.isFinite(Number(rates[currency])) && Number(rates[currency]) > 0);
+  };
+
+  const normalizeUsdRateMap = (rates) => {
+    const normalized = {};
+    FX_RATE_SYMBOLS.forEach(currency => {
+      const value = Number(rates && rates[currency]);
+      if (Number.isFinite(value) && value > 0) normalized[currency] = value;
+    });
+    return { ...FX_FALLBACK_RATES_USD, ...normalized };
+  };
+
+  const hydrateFxRates = () => {
+    try {
+      const rawRates = localStorage.getItem(FX_RATE_CACHE_KEY);
+      const cachedDate = localStorage.getItem(FX_RATE_CACHE_DATE_KEY) || "";
+      if (!rawRates || !cachedDate) return false;
+      const parsedRates = JSON.parse(rawRates);
+      if (!validUsdRateMap(parsedRates)) return false;
+      fxRateState.rates = normalizeUsdRateMap(parsedRates);
+      fxRateState.date = cachedDate;
+      fxRateState.source = "cache";
+      return true;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  const saveFxRates = (rates, date = todayISO()) => {
+    try {
+      localStorage.setItem(FX_RATE_CACHE_KEY, JSON.stringify(rates));
+      localStorage.setItem(FX_RATE_CACHE_DATE_KEY, date);
+    } catch (_) {}
+  };
+
+  const fetchDailyFxRates = async () => {
+    if (fxRateState.loading) return;
+    fxRateState.loading = true;
+
+    try {
+      for (const endpoint of FX_RATE_ENDPOINTS) {
+        try {
+          const response = await fetch(endpoint, { cache: "no-store" });
+          if (!response.ok) continue;
+          const data = await response.json();
+          const rates = normalizeUsdRateMap(data && data.rates);
+          if (!validUsdRateMap(rates)) continue;
+          const date = String((data && data.date) || todayISO());
+          fxRateState.rates = rates;
+          fxRateState.date = date;
+          fxRateState.source = "frankfurter";
+          saveFxRates(rates, todayISO());
+          renderLiveCalculation();
+          return;
+        } catch (_) {}
+      }
+    } finally {
+      fxRateState.loading = false;
+    }
+  };
+
+  const ensureDailyFxRates = () => {
+    hydrateFxRates();
+    if (localStorage.getItem(FX_RATE_CACHE_DATE_KEY) === todayISO() && validUsdRateMap(fxRateState.rates)) return;
+    fetchDailyFxRates();
+  };
+
+  const usdFxRate = (currency) => {
+    const code = String(currency || "").toUpperCase();
+    if (!code || code === "USD" || code === "USDT") return 1;
+    const rate = Number(fxRateState.rates[code]);
+    return Number.isFinite(rate) && rate > 0 ? rate : 0;
+  };
+
+  const quotePriceForFxRates = (base, quote) => {
+    const baseCode = String(base || "").toUpperCase();
+    const quoteCode = String(quote || "").toUpperCase();
+    if (!baseCode || !quoteCode) return 0;
+    if (baseCode === quoteCode) return 1;
+
+    const basePerUsd = usdFxRate(baseCode);
+    const quotePerUsd = usdFxRate(quoteCode);
+    if (!basePerUsd || !quotePerUsd) return 0;
+
+    return quotePerUsd / basePerUsd;
+  };
+
+  /* ============================================================
+     CRYPTO MARKET DATA SYSTEM
+     Binance USDⓈ-M Perps are the crypto source of truth.
+     Default Crypto view uses Top 20; Search uses all cryptoDisplayName(baseAsset)s.
+     Entry freezes after selection.
+     ============================================================ */
+
+  const BINANCE_FUTURES_BASE_URL = "https://fapi.binance.com";
+  const BINANCE_EXCHANGE_INFO_URL = `${BINANCE_FUTURES_BASE_URL}/fapi/v1/exchangeInfo`;
+  const BINANCE_PRICE_TICKER_URL = `${BINANCE_FUTURES_BASE_URL}/fapi/v2/ticker/price`;
+  const CRYPTO_INDEX_CACHE_KEY = "exitline.cryptoPerpIndex.v3";
+  const CRYPTO_INDEX_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+  const CRYPTO_PRICE_REFRESH_MS = 5000;
+
+  const CRYPTO_TOP20_DEFAULTS = [
+    "BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT",
+    "DOGEUSDT", "TRXUSDT", "ADAUSDT", "HYPEUSDT", "LINKUSDT",
+    "SUIUSDT", "XLMUSDT", "AVAXUSDT", "BCHUSDT", "HBARUSDT",
+    "TONUSDT", "LTCUSDT", "DOTUSDT", "UNIUSDT", "APTUSDT"
+  ];
+
+  const CRYPTO_NAME_ALIASES = {
+    BTC:["bitcoin"],
+    ETH:["ethereum","ether"],
+    BNB:["binance","binancecoin"],
+    XRP:["ripple"],
+    SOL:["solana"],
+    DOGE:["dogecoin"],
+    TRX:["tron"],
+    ADA:["cardano"],
+    HYPE:["hyperliquid"],
+    LINK:["chainlink"],
+    SUI:["sui"],
+    XLM:["stellar","stellar lumens"],
+    AVAX:["avalanche"],
+    BCH:["bitcoin cash"],
+    HBAR:["hedera"],
+    TON:["toncoin","the open network"],
+    LTC:["litecoin"],
+    DOT:["polkadot"],
+    UNI:["uniswap"],
+    APT:["aptos"],
+    PEPE:["pepe"],
+    BONK:["bonk"],
+    FLOKI:["floki"],
+    SHIB:["shiba","shiba inu"],
+    WIF:["dogwifhat"],
+    OP:["optimism"],
+    ARB:["arbitrum"],
+    INJ:["injective"],
+    NEAR:["near protocol"],
+    ETC:["ethereum classic"],
+    FIL:["filecoin"],
+    ATOM:["cosmos"],
+    AAVE:["aave"],
+    TAO:["bittensor"]
+  };
+
+
+  const CRYPTO_DISPLAY_NAMES = {
+    BTC:"Bitcoin",
+    ETH:"Ethereum",
+    BNB:"BNB",
+    XRP:"XRP",
+    SOL:"Solana",
+    DOGE:"Dogecoin",
+    TRX:"TRON",
+    ADA:"Cardano",
+    HYPE:"Hyperliquid",
+    LINK:"Chainlink",
+    SUI:"Sui",
+    XLM:"Stellar",
+    AVAX:"Avalanche",
+    BCH:"Bitcoin Cash",
+    HBAR:"Hedera",
+    TON:"Toncoin",
+    LTC:"Litecoin",
+    DOT:"Polkadot",
+    UNI:"Uniswap",
+    APT:"Aptos",
+    PEPE:"Pepe",
+    BONK:"Bonk",
+    FLOKI:"Floki",
+    SHIB:"Shiba Inu",
+    WIF:"dogwifhat",
+    OP:"Optimism",
+    ARB:"Arbitrum",
+    INJ:"Injective",
+    NEAR:"NEAR",
+    ETC:"Ethereum Classic",
+    FIL:"Filecoin",
+    ATOM:"Cosmos",
+    AAVE:"Aave",
+    TAO:"Bittensor",
+    ICP:"Internet Computer",
+    MATIC:"Polygon",
+    SEI:"Sei",
+    RNDR:"Render",
+    FET:"Artificial Superintelligence Alliance",
+    RUNE:"THORChain",
+    ALGO:"Algorand",
+    VET:"VeChain"
+  };
+
+  const cryptoDisplayName = (baseAsset) => {
+    const cleanBase = cleanCryptoBase(baseAsset).toUpperCase();
+    return CRYPTO_DISPLAY_NAMES[cleanBase] || cleanBase;
+  };
+
+  const STABLE_OR_WRAPPED_BASES = new Set([
+    "USDT","USDC","DAI","FDUSD","TUSD","USDE","BUSD","USDP","PYUSD",
+    "WBTC","WETH","WBNB","STETH","WSTETH","RETH","CBETH"
+  ]);
+
+  const cryptoDataState = {
+    index: [],
+    indexLoaded: false,
+    indexLoading: false,
+    priceMap: new Map(),
+    priceTimer: null,
+  };
+
+  const normalizeCryptoToken = (value) => String(value || "")
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[\/\-_]/g, "")
+    .replace(/^1000000/, "")
+    .replace(/^1000/, "");
+
+  const stripUsdtQuote = (symbol) => String(symbol || "").replace(/USDT$/i, "");
+  const cleanCryptoBase = (baseAsset) => String(baseAsset || "").replace(/^1000000/i, "").replace(/^1000/i, "");
+  const displayCryptoSymbol = (baseAsset) => `${cleanCryptoBase(baseAsset).toUpperCase()} / USDT`;
+
+  const decimalPlacesFromStep = (step) => {
+    const text = String(step || "");
+    if (!text || Number(text) <= 0) return 0;
+    if (text.includes("e-")) return Number(text.split("e-")[1]) || 0;
+    if (!text.includes(".")) return 0;
+    return text.split(".")[1].replace(/0+$/, "").length;
+  };
+
+  const cryptoTickSizeFromExchangeInfo = (item) => {
+    const filters = Array.isArray(item && item.filters) ? item.filters : [];
+    const priceFilter = filters.find(filter => filter && filter.filterType === "PRICE_FILTER");
+    return priceFilter && priceFilter.tickSize ? Number(priceFilter.tickSize) : 0;
+  };
+
+  const cryptoQtyStepFromExchangeInfo = (item) => {
+    const filters = Array.isArray(item && item.filters) ? item.filters : [];
+    const lotFilter = filters.find(filter => filter && filter.filterType === "LOT_SIZE");
+    return lotFilter && lotFilter.stepSize ? Number(lotFilter.stepSize) : 0;
+  };
+
+  const cryptoMinQtyFromExchangeInfo = (item) => {
+    const filters = Array.isArray(item && item.filters) ? item.filters : [];
+    const lotFilter = filters.find(filter => filter && filter.filterType === "LOT_SIZE");
+    return lotFilter && lotFilter.minQty ? Number(lotFilter.minQty) : 0;
+  };
+
+  const cryptoMinNotionalFromExchangeInfo = (item) => {
+    const filters = Array.isArray(item && item.filters) ? item.filters : [];
+    const notionalFilter = filters.find(filter => filter && (filter.filterType === "MIN_NOTIONAL" || filter.filterType === "NOTIONAL"));
+    return notionalFilter && notionalFilter.notional ? Number(notionalFilter.notional) : 0;
+  };
+
+  const isStableOrWrappedBase = (baseAsset) => {
+    const raw = String(baseAsset || "").toUpperCase();
+    const clean = cleanCryptoBase(raw).toUpperCase();
+    return STABLE_OR_WRAPPED_BASES.has(raw) || STABLE_OR_WRAPPED_BASES.has(clean);
+  };
+
+  const cryptoSearchKeys = (symbol, baseAsset) => {
+    const rawSymbol = String(symbol || "").toUpperCase();
+    const rawBase = String(baseAsset || stripUsdtQuote(rawSymbol)).toUpperCase();
+    const cleanBase = cleanCryptoBase(rawBase).toUpperCase();
+    const aliases = CRYPTO_NAME_ALIASES[cleanBase] || [];
+    return Array.from(new Set([
+      rawSymbol,
+      rawBase,
+      cleanBase,
+      `${cleanBase}USDT`,
+      displayCryptoSymbol(cleanBase),
+      ...aliases
+    ].map(normalizeCryptoToken).filter(Boolean)));
+  };
+
+  const cryptoRankScore = (item, query) => {
+    if (!query) return item.defaultRank > 0 ? item.defaultRank : 9999;
+    const q = normalizeCryptoToken(query);
+    const cleanBase = normalizeCryptoToken(item.cleanBase);
+    const symbol = normalizeCryptoToken(item.symbol);
+    if (cleanBase === q) return 0;
+    if (symbol === q) return 1;
+    if (`${cleanBase}usdt` === q) return 2;
+    if (cleanBase.startsWith(q)) return 10;
+    if (symbol.startsWith(q)) return 12;
+    if (item.searchKeys.some(key => key === q)) return 20;
+    if (item.searchKeys.some(key => key.startsWith(q))) return 30;
+    if (item.searchKeys.some(key => key.includes(q))) return 50;
+    return 999;
+  };
+
+  const CRYPTO_FALLBACK_PRECISION = {
+    BTCUSDT:{ tickSize:0.1, priceDecimals:1, qtyStep:0.001, quantityDecimals:3 },
+    ETHUSDT:{ tickSize:0.01, priceDecimals:2, qtyStep:0.001, quantityDecimals:3 },
+    BNBUSDT:{ tickSize:0.01, priceDecimals:2, qtyStep:0.01, quantityDecimals:2 },
+    XRPUSDT:{ tickSize:0.0001, priceDecimals:4, qtyStep:0.1, quantityDecimals:1 },
+    SOLUSDT:{ tickSize:0.01, priceDecimals:2, qtyStep:1, quantityDecimals:0 },
+    DOGEUSDT:{ tickSize:0.00001, priceDecimals:5, qtyStep:1, quantityDecimals:0 },
+    TRXUSDT:{ tickSize:0.00001, priceDecimals:5, qtyStep:1, quantityDecimals:0 },
+    ADAUSDT:{ tickSize:0.0001, priceDecimals:4, qtyStep:1, quantityDecimals:0 },
+    HYPEUSDT:{ tickSize:0.001, priceDecimals:3, qtyStep:0.01, quantityDecimals:2 },
+    LINKUSDT:{ tickSize:0.001, priceDecimals:3, qtyStep:0.01, quantityDecimals:2 },
+    SUIUSDT:{ tickSize:0.0001, priceDecimals:4, qtyStep:0.1, quantityDecimals:1 },
+    XLMUSDT:{ tickSize:0.00001, priceDecimals:5, qtyStep:1, quantityDecimals:0 },
+    AVAXUSDT:{ tickSize:0.001, priceDecimals:3, qtyStep:0.1, quantityDecimals:1 },
+    BCHUSDT:{ tickSize:0.01, priceDecimals:2, qtyStep:0.001, quantityDecimals:3 },
+    HBARUSDT:{ tickSize:0.00001, priceDecimals:5, qtyStep:1, quantityDecimals:0 },
+    TONUSDT:{ tickSize:0.0001, priceDecimals:4, qtyStep:0.1, quantityDecimals:1 },
+    LTCUSDT:{ tickSize:0.01, priceDecimals:2, qtyStep:0.001, quantityDecimals:3 },
+    DOTUSDT:{ tickSize:0.001, priceDecimals:3, qtyStep:0.1, quantityDecimals:1 },
+    UNIUSDT:{ tickSize:0.001, priceDecimals:3, qtyStep:0.1, quantityDecimals:1 },
+    APTUSDT:{ tickSize:0.0001, priceDecimals:4, qtyStep:0.1, quantityDecimals:1 }
+  };
+
+  const fallbackCryptoIndex = () => CRYPTO_TOP20_DEFAULTS.map((symbol, index) => {
+    const baseAsset = stripUsdtQuote(symbol);
+    const cleanBase = cleanCryptoBase(baseAsset).toUpperCase();
+    const precision = CRYPTO_FALLBACK_PRECISION[symbol] || {};
+    return {
+      symbol,
+      market: MARKET.CRYPTO,
+      baseAsset,
+      cleanBase,
+      display: displayCryptoSymbol(baseAsset),
+      meta: cryptoDisplayName(baseAsset),
+      spec: "crypto",
+      tickSize: precision.tickSize || specBase.crypto.tickSize,
+      priceDecimals: precision.priceDecimals ?? specBase.crypto.priceDecimals,
+      qtyStep: precision.qtyStep || specBase.crypto.qtyStep,
+      minQty: specBase.crypto.minQty,
+      minNotional: specBase.crypto.minNotional,
+      quantityDecimals: precision.quantityDecimals ?? specBase.crypto.quantityDecimals,
+      defaultRank: index + 1,
+      searchKeys: cryptoSearchKeys(symbol, baseAsset)
+    };
+  });
+
+  const buildCryptoIndexFromExchangeInfo = (exchangeInfo) => {
+    const symbols = Array.isArray(exchangeInfo && exchangeInfo.symbols) ? exchangeInfo.symbols : [];
+    const topRank = new Map(CRYPTO_TOP20_DEFAULTS.map((symbol, index) => [symbol, index + 1]));
+    return symbols
+      .filter(item =>
+        item &&
+        item.quoteAsset === "USDT" &&
+        item.contractType === "PERPETUAL" &&
+        item.status === "TRADING" &&
+        !isStableOrWrappedBase(item.baseAsset)
+      )
+      .map(item => {
+        const symbol = String(item.symbol || "").toUpperCase();
+        const baseAsset = String(item.baseAsset || stripUsdtQuote(symbol)).toUpperCase();
+        const cleanBase = cleanCryptoBase(baseAsset).toUpperCase();
+        const tickSize = cryptoTickSizeFromExchangeInfo(item) || 0.01;
+        const qtyStep = cryptoQtyStepFromExchangeInfo(item) || specBase.crypto.qtyStep;
+        const minQty = cryptoMinQtyFromExchangeInfo(item) || specBase.crypto.minQty;
+        const minNotional = cryptoMinNotionalFromExchangeInfo(item) || specBase.crypto.minNotional;
+        const priceDecimals = Math.max(decimalPlacesFromStep(tickSize), 0);
+        const quantityDecimals = Math.max(decimalPlacesFromStep(qtyStep), 0);
+
+        return {
+          symbol,
+          market: MARKET.CRYPTO,
+          baseAsset,
+          cleanBase,
+          display: displayCryptoSymbol(baseAsset),
+          meta: cryptoDisplayName(baseAsset),
+          spec: "crypto",
+          tickSize,
+          priceDecimals,
+          qtyStep,
+          minQty,
+          minNotional,
+          quantityDecimals,
+          defaultRank: topRank.get(symbol) || 0,
+          searchKeys: cryptoSearchKeys(symbol, baseAsset)
+        };
+      })
+      .sort((a, b) => {
+        const ar = a.defaultRank || 9999;
+        const br = b.defaultRank || 9999;
+        if (ar !== br) return ar - br;
+        return a.cleanBase.localeCompare(b.cleanBase);
+      });
+  };
+
+  const hydrateCryptoIndexCache = () => {
+    try {
+      const raw = localStorage.getItem(CRYPTO_INDEX_CACHE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.index)) return false;
+      if (Date.now() - Number(parsed.updatedAt || 0) > CRYPTO_INDEX_CACHE_TTL_MS) return false;
+      const hasPrecision = parsed.index.every(item => item && item.symbol && Number.isFinite(item.priceDecimals) && Number.isFinite(item.tickSize));
+      if (!hasPrecision) return false;
+      cryptoDataState.index = parsed.index;
+      cryptoDataState.indexLoaded = cryptoDataState.index.length > 0;
+      return cryptoDataState.indexLoaded;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  const saveCryptoIndexCache = () => {
+    try {
+      localStorage.setItem(CRYPTO_INDEX_CACHE_KEY, JSON.stringify({
+        updatedAt: Date.now(),
+        index: cryptoDataState.index
+      }));
+    } catch (_) {}
+  };
+
+  const cryptoDefaultRows = () => {
+    const bySymbol = new Map(cryptoDataState.index.map(item => [item.symbol, item]));
+    return CRYPTO_TOP20_DEFAULTS.map(symbol => bySymbol.get(symbol)).filter(Boolean).slice(0, 20);
+  };
+
+  const cryptoSearchRows = (query) => {
+    const q = normalizeCryptoToken(query);
+    if (!cryptoDataState.index.length) cryptoDataState.index = fallbackCryptoIndex();
+    if (!q) return cryptoDefaultRows();
+
+    return cryptoDataState.index
+      .map(item => ({ item, score: cryptoRankScore(item, q) }))
+      .filter(result => result.score < 999)
+      .sort((a, b) => a.score - b.score || (a.item.defaultRank || 9999) - (b.item.defaultRank || 9999) || a.item.cleanBase.localeCompare(b.item.cleanBase))
+      .slice(0, 40)
+      .map(result => result.item);
+  };
+
+  const ensureCryptoIndex = async () => {
+    if (cryptoDataState.indexLoaded || cryptoDataState.indexLoading) return;
+    cryptoDataState.indexLoading = true;
+
+    if (!cryptoDataState.index.length) hydrateCryptoIndexCache();
+    if (!cryptoDataState.index.length) {
+      cryptoDataState.index = fallbackCryptoIndex();
+      cryptoDataState.indexLoaded = true;
+    }
+
+    try {
+      const response = await fetch(BINANCE_EXCHANGE_INFO_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("Binance exchangeInfo unavailable");
+      const data = await response.json();
+      const index = buildCryptoIndexFromExchangeInfo(data);
+      if (index.length) {
+        cryptoDataState.index = index;
+        cryptoDataState.indexLoaded = true;
+        saveCryptoIndexCache();
+      }
+    } catch (_) {
+      cryptoDataState.indexLoaded = cryptoDataState.index.length > 0;
+    } finally {
+      cryptoDataState.indexLoading = false;
+      if (state.searchMarket === MARKET.CRYPTO && searchLayer && searchLayer.classList.contains("is-open")) {
+        renderSearch();
+        refreshCryptoSearchPrices();
+      }
+    }
+  };
+
+  const fetchBinancePrices = async (symbols) => {
+    const unique = Array.from(new Set(symbols.filter(Boolean)));
+    if (!unique.length) return;
+
+    const results = await Promise.allSettled(unique.map(async symbol => {
+      const response = await fetch(`${BINANCE_PRICE_TICKER_URL}?symbol=${encodeURIComponent(symbol)}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Price unavailable");
+      const data = await response.json();
+      return [symbol, Number(data.price)];
+    }));
+
+    results.forEach(result => {
+      if (result.status !== "fulfilled") return;
+      const [symbol, price] = result.value;
+      if (Number.isFinite(price) && price > 0) cryptoDataState.priceMap.set(symbol, String(price));
+    });
+  };
+
+  const refreshCryptoSearchPrices = async () => {
+    if (state.searchMarket !== MARKET.CRYPTO || !searchLayer || !searchLayer.classList.contains("is-open")) return;
+    const rows = cryptoSearchRows(state.searchQuery);
+    await fetchBinancePrices(rows.map(row => row.symbol));
+    renderSearch();
+  };
+
+  const startCryptoPriceRefresh = () => {
+    stopCryptoPriceRefresh();
+    refreshCryptoSearchPrices();
+    cryptoDataState.priceTimer = window.setInterval(refreshCryptoSearchPrices, CRYPTO_PRICE_REFRESH_MS);
+  };
+
+  const stopCryptoPriceRefresh = () => {
+    if (cryptoDataState.priceTimer) {
+      window.clearInterval(cryptoDataState.priceTimer);
+      cryptoDataState.priceTimer = null;
+    }
+  };
+
+  const fetchLatestCryptoEntry = async (symbol) => {
+    await fetchBinancePrices([symbol]);
+    return cryptoDataState.priceMap.get(symbol) || "";
+  };
+  /* ============================================================
+     STATE SYSTEM
+     Single calculator state object. UI reads from this object; engine
+     functions receive/derive values from it without mutating DOM.
+     ============================================================ */
+
+  const state = {
+    asset: null,
+    direction: "long",
+    activeField: FIELD.ENTRY,
+    draft: "",
+    lastValidDraft: "",
+    stopMode: STOP_MODE.PRICE,
+    riskMode: RISK_MODE.PERCENT,
+    searchMarket: MARKET.FOREX,
+    searchQuery: "",
+    renderToken: 0,
+    manualTouched: false,
+    activeView: "calc",
+    stopAnchorPrice: "",
+    stopAnchorDistance: "",
+    stopAnchorMode: "",
+    values: {
+      entry: "",
+      stop: "",
+      risk: "",
+      balance: "",
+      leverage: "",
+      contract: "1"
+    }
+  };
+
+  const settingsState = {
+    activeField: FIELD.BALANCE,
+    draft: "",
+    lastValidDraft: "",
+    defaults: {
+      balance: "",
+      risk: "",
+      leverage: ""
+    }
+  };
+
+  const SETTINGS_STORAGE_KEY = "exitline.defaultInputs.v1";
+
+  const fieldConfig = {
+    entry:    { label: "Entry",         allowDecimal: true  },
+    stop:     { label: "Stop Loss",     allowDecimal: true  },
+    risk:     { label: "Risk",          allowDecimal: true  },
+    balance:  { label: "Balance",       allowDecimal: false },
+    leverage: { label: "Leverage",      allowDecimal: false },
+    contract: { label: "Contract Size", allowDecimal: false }
+  };
+
+  const settingsFieldConfig = {
+    balance:  { label: "Balance",  allowDecimal: false, prefix: "$", suffix: "" },
+    risk:     { label: "Risk",     allowDecimal: true,  prefix: "",  suffix: "%" },
+    leverage: { label: "Leverage", allowDecimal: false, prefix: "",  suffix: "x" }
+  };
+
+  /* ============================================================
+     UI REFERENCES
+     DOM references only. No calculations and no business rules here.
+     ============================================================ */
+
+  const modal       = document.querySelector("[data-modal]");
+  const modalSheet  = document.querySelector(".modal-sheet");
+  const contractLayer = document.querySelector("[data-contract-modal]");
+  const contractSheet = document.querySelector(".contract-sheet");
+  const contractInputDisplay = document.querySelector("[data-contract-input-display]");
+  const contractInputNumber = document.querySelector("[data-contract-input-number]");
+  const contractKeys = [...document.querySelectorAll("[data-contract-key]")];
+  const contractContext = document.querySelector("[data-contract-context]");
+  const searchLayer = document.querySelector("[data-search]");
+  const searchSheet = document.querySelector("[data-search-sheet]");
+  const searchInput = document.querySelector("[data-search-input]");
+  const searchList  = document.querySelector("[data-search-list]");
+  const searchTabs  = [...document.querySelectorAll("[data-market-tab]")];
+  const gripZone    = document.querySelector("[data-close-modal]");
+  const modalCtx    = document.querySelector("[data-modal-context]");
+  const inputDisplay= document.querySelector("[data-input-display]");
+  const inputPrefix = document.querySelector("[data-input-prefix]");
+  const inputNumber = document.querySelector("[data-input-number]");
+  const inputSuffix = document.querySelector("[data-input-suffix]");
+  const tabs        = [...document.querySelectorAll("[data-tab]")];
+  const keys        = [...document.querySelectorAll("[data-key]")];
+
+  const settingsLayer = document.querySelector("[data-settings-modal]");
+  const settingsSheet = document.querySelector(".settings-sheet");
+  const settingsCloseButton = document.querySelector("[data-close-settings]");
+  const settingsModalCtx = document.querySelector("[data-settings-modal-context]");
+  const settingsInputDisplay = document.querySelector("[data-settings-input-display]");
+  const settingsInputPrefix = document.querySelector("[data-settings-input-prefix]");
+  const settingsInputNumber = document.querySelector("[data-settings-input-number]");
+  const settingsInputSuffix = document.querySelector("[data-settings-input-suffix]");
+  const settingsTabs = [...document.querySelectorAll("[data-settings-tab]")];
+  const settingsKeys = [...document.querySelectorAll("[data-settings-key]")];
+  const navItems = [...document.querySelectorAll("[data-nav-view]")];
+  const calcViewNodes = [...document.querySelectorAll("[data-calc-view]")];
+  const settingsView = document.querySelector("[data-settings-view]");
+  const settingsResetButton = document.querySelector("[data-settings-reset]");
+  const legalLayer = document.querySelector("[data-legal-modal]");
+  const legalSheet = legalLayer ? legalLayer.querySelector(".sheet-base") : null;
+  const legalTitle = document.querySelector("[data-legal-title]");
+  const legalCopy = document.querySelector("[data-legal-copy]");
+
+  /* ============================================================
+     ENGINE HELPERS
+     Pure/near-pure helpers for market specs, number parsing, formatting,
+     stop conversion, risk conversion, validation and sizing.
+     Pass 56B will harden this section with selected 13g engine logic.
+     ============================================================ */
+
+  const neutralSpec = {
+    market: MARKET.MANUAL,
+    calcModel: "linear",
+    manual: true,
+    qtyUnit: "Units",
+    contractSize: 1,
+    quoteCurrency: "USD",
+    priceDecimals: 2,
+    tickSize: 0.01,
+    pointSize: 1,
+    qtyStep: 0.01,
+    minQty: 0.01,
+    minNotional: 0,
+    quantityDecimals: 2,
+    stopModes: [STOP_MODE.PRICE, STOP_MODE.PERCENT]
+  };
+  const hasAsset = () => Boolean(state.asset && assetSpecs[state.asset]);
+  const spec = () => hasAsset() ? assetSpecs[state.asset] : neutralSpec;
+
+  const hasManualCalculationInput = () => {
+    if (hasAsset()) return false;
+    return Boolean(state.manualTouched || state.values.entry || state.values.stop);
+  };
+
+  const formatAssetDisplaySymbol = (symbol) => {
+    const raw = String(symbol || "").trim();
+    if (!raw) return "";
+    if (raw.includes(" / ")) return raw;
+    if (/^[A-Z0-9]+USDT$/i.test(raw)) return displayCryptoSymbol(stripUsdtQuote(raw));
+    const compact = raw.replace(/[\s/_-]/g, "").toUpperCase();
+    if (/^[A-Z]{6}$/.test(compact)) return `${compact.slice(0, 3)} / ${compact.slice(3)}`;
+    return raw;
+  };
+
+  const activeAssetDisplayLabel = () => formatAssetDisplaySymbol(state.asset);
+
+  const headerAssetLabel = () => {
+    if (hasAsset()) return activeAssetDisplayLabel();
+    if (hasManualCalculationInput()) return "Manual";
+    return "Select Asset";
+  };
+
+  const setHeaderAsset = () => {
+    const headerAsset = document.querySelector("[data-header-asset]");
+    if (!headerAsset) return;
+    headerAsset.innerHTML = `${headerAssetLabel()} <span class="header-asset__arrow">›</span>`;
+  };
+
+  const persistSettingsDefaults = () => {
+    try {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsState.defaults));
+    } catch (_) {}
+  };
+
+  const hydrateSettingsDefaults = () => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+      settingsState.defaults.balance = parsed.balance ? String(parsed.balance) : "";
+      settingsState.defaults.risk = parsed.risk ? String(parsed.risk) : "";
+      settingsState.defaults.leverage = parsed.leverage ? String(parsed.leverage) : "";
+    } catch (_) {}
+  };
+
+  const applySettingsDefaultsToCalc = () => {
+    state.values.balance = settingsState.defaults.balance || "";
+    state.values.risk = settingsState.defaults.risk || "";
+    state.values.leverage = settingsState.defaults.leverage || "";
+    state.riskMode = RISK_MODE.PERCENT;
+  };
+
+  const clearSettingsDefaults = () => {
+    settingsState.defaults.balance = "";
+    settingsState.defaults.risk = "";
+    settingsState.defaults.leverage = "";
+    settingsState.draft = "";
+    settingsState.lastValidDraft = "";
+    state.values.balance = "";
+    state.values.risk = "";
+    state.values.leverage = "";
+    state.riskMode = RISK_MODE.PERCENT;
+    persistSettingsDefaults();
+    render();
+  };
+
+  const settingsDisplayParts = (field, raw = settingsState.defaults[field]) => {
+    if (!raw) return { prefix: "", number: "", suffix: "" };
+    const cfg = settingsFieldConfig[field];
+    return { prefix: cfg.prefix, number: raw, suffix: cfg.suffix };
+  };
+
+  const settingsRowText = (field) => {
+    const parts = settingsDisplayParts(field);
+    if (!parts.number) return "";
+    return `${parts.prefix}${parts.number}${parts.suffix ? " " + parts.suffix : ""}`;
+  };
+
+  const settingsInputDecimals = (field) => field === FIELD.RISK ? 2 : 0;
+
+  const settingsAllowDecimal = (field) => Boolean(settingsFieldConfig[field] && settingsFieldConfig[field].allowDecimal);
+
+  const isValidSettingsDraft = (field, draft) => {
+    if (draft === "") return true;
+    if (draft === ".") return false;
+    const value = Number(draft);
+    if (!Number.isFinite(value)) return false;
+    if (value <= 0) return false;
+    if (field === FIELD.RISK && value > 100) return false;
+    return true;
+  };
+
+  const normalizeSettingsDraft = (field, draft) => {
+    if (draft === "") return "";
+    if (draft.endsWith(".")) draft = draft.slice(0, -1);
+    const value = Number(draft);
+    if (!Number.isFinite(value)) return "";
+    if (!settingsAllowDecimal(field)) return String(Math.round(value));
+    return String(Number(value.toFixed(settingsInputDecimals(field))));
+  };
+
+  const prepareSettingsDraft = (field) => {
+    settingsState.activeField = field;
+    settingsState.draft = settingsState.defaults[field] || "";
+    settingsState.lastValidDraft = settingsState.draft;
+  };
+
+  const commitSettingsDraft = () => {
+    const field = settingsState.activeField;
+    if (!isValidSettingsDraft(field, settingsState.draft)) settingsState.draft = settingsState.lastValidDraft;
+    settingsState.defaults[field] = normalizeSettingsDraft(field, settingsState.draft);
+    persistSettingsDefaults();
+    applySettingsDefaultsToCalc();
+  };
+
+  const canAppendToSettingsDraft = (field, draft, char) => {
+    if (char === ".") return settingsAllowDecimal(field) && !draft.includes(".");
+    if (!/^\d$/.test(char)) return false;
+    const next = draft === "0" ? char : draft + char;
+    if (next.includes(".")) {
+      const decimals = next.split(".")[1] || "";
+      if (decimals.length > settingsInputDecimals(field)) return false;
+    }
+    return true;
+  };
+
+  const settingsInputKey = (key) => {
+    const field = settingsState.activeField;
+    if (key === "back") {
+      settingsState.draft = settingsState.draft.slice(0, -1);
+      if (isValidSettingsDraft(field, settingsState.draft)) {
+        settingsState.lastValidDraft = settingsState.draft;
+        settingsState.defaults[field] = normalizeSettingsDraft(field, settingsState.draft);
+        persistSettingsDefaults();
+        applySettingsDefaultsToCalc();
+      }
+      render();
+      return;
+    }
+
+    if (!canAppendToSettingsDraft(field, settingsState.draft, key)) return;
+
+    if (key === ".") {
+      settingsState.draft = settingsState.draft ? `${settingsState.draft}.` : "0.";
+    } else {
+      settingsState.draft = (!settingsState.draft || settingsState.draft === "0") ? key : settingsState.draft + key;
+    }
+
+    if (isValidSettingsDraft(field, settingsState.draft)) {
+      settingsState.lastValidDraft = settingsState.draft;
+      settingsState.defaults[field] = normalizeSettingsDraft(field, settingsState.draft);
+      persistSettingsDefaults();
+      applySettingsDefaultsToCalc();
+    }
+
+    render();
+  };
+
+  const switchSettingsField = (field) => {
+    if (field === settingsState.activeField) return;
+    commitSettingsDraft();
+    prepareSettingsDraft(field);
+    render();
+  };
+
+  const moveSettingsField = (direction) => {
+    const order = [FIELD.BALANCE, FIELD.RISK, FIELD.LEVERAGE];
+    const currentIndex = order.indexOf(settingsState.activeField);
+    if (currentIndex === -1) return;
+    const nextIndex = Math.min(Math.max(currentIndex + direction, 0), order.length - 1);
+    if (nextIndex !== currentIndex) switchSettingsField(order[nextIndex]);
+  };
+
+  const setActiveView = (view) => {
+    state.activeView = view === "settings" ? "settings" : "calc";
+    calcViewNodes.forEach(node => { node.hidden = state.activeView !== "calc"; });
+    if (settingsView) settingsView.hidden = state.activeView !== "settings";
+    navItems.forEach(item => item.classList.toggle("active", item.dataset.navView === state.activeView));
+  };
+
+  const legalContent = {
+    disclaimer: {
+      title: "Disclaimer",
+      sections: [
+        {
+          title: "Not Advice",
+          copy: "Exit Line is a position sizing and risk planning tool. It does not provide financial advice or trade signals."
+        },
+        {
+          title: "Risk",
+          copy: "Trading involves risk. Results may differ due to broker execution, spreads, slippage and contract specifications."
+        },
+        {
+          title: "Verification",
+          copy: "Always verify position size, margin requirements and contract settings."
+        }
+      ]
+    },
+    privacy: {
+      title: "Privacy Policy",
+      sections: [
+        {
+          title: "Storage",
+          copy: "Trading defaults are stored locally on this device."
+        },
+        {
+          title: "Account",
+          copy: "No account or cloud sync is required."
+        },
+        {
+          title: "Future Services",
+          copy: "Future cloud or analytics features will require an updated policy."
+        }
+      ]
+    }
+  };
+
+  const openLegalModal = (type) => {
+    const content = legalContent[type] || legalContent.disclaimer;
+    if (legalTitle) legalTitle.textContent = content.title;
+    if (legalCopy) {
+      legalCopy.innerHTML = content.sections.map(section => `
+        <section class="legal-section">
+          <div class="legal-section-title">${section.title}</div>
+          <div class="legal-section-copy"><p>${section.copy}</p></div>
+        </section>
+      `).join("");
+      legalCopy.scrollTop = 0;
+    }
+    openSheet(legalLayer);
+  };
+
+  const closeLegalModal = () => closeSheet(legalLayer, legalSheet);
+
+
+  /* ============================================================
+     UI RENDER SYSTEM
+     Rendering functions only. These update the existing Design System,
+     Row System, Hero System, Modal System and Search System.
+     ============================================================ */
+
+  const contractTitleLabel = () => {
+    if (!hasAsset() && !hasManualCalculationInput()) return "Contract Size";
+    if (spec().market === MARKET.FOREX) return forexLotTypeLabel(numberValue(state.values.contract));
+    if (spec().market === MARKET.CRYPTO) return "Quantity Unit";
+    if (spec().market === MARKET.STOCKS) return "Share Unit";
+    return "Contract Size";
+  };
+
+  const contractMarketMetaLabel = () => {
+    if (!hasAsset() && !hasManualCalculationInput()) return "Instrument Setup";
+    if (spec().market === MARKET.FOREX) return "Forex";
+    if (spec().market === MARKET.CRYPTO) return "Crypto";
+    if (spec().market === MARKET.STOCKS) return "Stocks";
+    if (spec().market === MARKET.INDICES) return "Indices";
+    if (spec().market === MARKET.COMMODITIES) return "Commodities";
+    return "Manual";
+  };
+
+  const renderAssetContext = () => {
+    setHeaderAsset();
+
+    const heroUnit = document.querySelector(".hero-unit");
+    if (heroUnit) heroUnit.textContent = spec().qtyUnit;
+
+    const contractTitle = document.querySelector("[data-contract-title]");
+    if (contractTitle) contractTitle.textContent = contractTitleLabel();
+
+    const contractMeta = document.querySelector("[data-contract-meta]");
+    if (contractMeta) contractMeta.textContent = contractMarketMetaLabel();
+  };
+
+  /* Engine state shape used by calculation and feedback rendering. */
+  const emptyCalculationState = () => ({
+    entry: 0,
+    stopPrice: 0,
+    stopIsPlaced: false,
+    isStopValid: false,
+    risk: 0,
+    contract: 0,
+    leverage: 0,
+    balance: 0,
+    distance: 0,
+    stopPct: 0,
+    canCalculate: false,
+    quantity: 0,
+    positionValue: 0,
+    margin: 0,
+    marginInsufficient: false,
+    marginDeficit: 0,
+    leverageUsed: 0,
+    accountRiskPct: 0,
+    riskPerUnitUSD: 0,
+    quantityRaw: 0,
+    actualRisk: 0,
+    riskDelta: 0,
+    marginPct: 0,
+    errorCode: "",
+    errorMessage: ""
+  });
+
+  const setActiveAssetState = ({ symbol, price = "", market = null, isManual = false }) => {
+    if (!symbol || !assetSpecs[symbol]) return false;
+    const resolvedSpec = assetSpecs[symbol];
+    const resolvedMarket = market || resolvedSpec.market;
+
+    state.asset = symbol;
+    state.searchMarket = resolvedMarket;
+    state.stopMode = resolvedSpec.stopModes[0];
+    state.values.contract = String(resolvedSpec.contractSize);
+    state.values.entry = isManual ? "" : String(price || "");
+    state.values.stop = "";
+    clearStopAnchor();
+    state.draft = "";
+    state.lastValidDraft = "";
+
+    renderAssetContext();
+    state._calc = emptyCalculationState();
+    return true;
+  };
+
+  const numberValue = (raw) => {
+    const v = Number(raw);
+    return Number.isFinite(v) ? v : 0;
+  };
+
+  const decimalPlaces = (value) => {
+    const text = String(value || "");
+    if (text.includes("e-")) return Number(text.split("e-")[1]) || 0;
+    return text.includes(".") ? text.split(".")[1].replace(/0+$/, "").length : 0;
+  };
+
+  const roundToNearestTick = (value, tickSize) => {
+    if (!Number.isFinite(value) || !Number.isFinite(tickSize) || tickSize <= 0) return value;
+    const precision = Math.max(decimalPlaces(tickSize), 8);
+    return Number((Math.round(value / tickSize) * tickSize).toFixed(precision));
+  };
+
+  const roundToStepFloor = (value, step) => {
+    if (!Number.isFinite(value) || !Number.isFinite(step) || step <= 0) return value;
+
+    const precision = Math.max(decimalPlaces(step), 8);
+    const scaled = value / step;
+    const nearest = Math.round(scaled);
+    const tolerance = 1e-9;
+
+    if (Math.abs(scaled - nearest) <= tolerance) {
+      return Number((nearest * step).toFixed(precision));
+    }
+
+    return Number((Math.floor(scaled + tolerance) * step).toFixed(precision));
+  };
+
+  const quotePriceForPair = (base, quote) => {
+    const direct = assetCatalog.find(asset => asset.market === MARKET.FOREX && asset.symbol === `${base} / ${quote}`);
+    const directPrice = direct ? numberValue(direct.price) : 0;
+    if (directPrice > 0) return directPrice;
+
+    const inverse = assetCatalog.find(asset => asset.market === MARKET.FOREX && asset.symbol === `${quote} / ${base}`);
+    const inversePrice = inverse ? numberValue(inverse.price) : 0;
+    if (inversePrice > 0) return 1 / inversePrice;
+
+    return quotePriceForFxRates(base, quote);
+  };
+
+  const convertCurrencyToUSD = (amount, currency, reference = 0) => {
+    if (!Number.isFinite(amount)) return NaN;
+    if (!currency || currency === "USD" || currency === "USDT") return amount;
+
+    const direct = quotePriceForPair(currency, "USD");
+    if (direct > 0) return amount * direct;
+
+    const inverse = quotePriceForPair("USD", currency);
+    if (inverse > 0) return amount / inverse;
+
+    const isReferenceObject = reference && typeof reference === "object";
+    const referencePrice = isReferenceObject ? numberValue(reference.referencePrice) : numberValue(reference);
+    const referenceBaseCurrency = isReferenceObject ? String(reference.referenceBaseCurrency || "") : "";
+    const referenceQuoteCurrency = isReferenceObject ? String(reference.referenceQuoteCurrency || "") : "";
+
+    if (referencePrice > 0) {
+      if (isReferenceObject) {
+        if (referenceBaseCurrency === "USD" && referenceQuoteCurrency === currency) return amount / referencePrice;
+        if (referenceQuoteCurrency === "USD" && referenceBaseCurrency === currency) return amount * referencePrice;
+        return NaN;
+      }
+      return amount / referencePrice;
+    }
+
+    return NaN;
+  };
+
+  const getQtyRules = (activeSpec = spec()) => ({
+    step: activeSpec.qtyStep || 0.01,
+    min: activeSpec.minQty || activeSpec.qtyStep || 0.01,
+    minNotional: activeSpec.minNotional || 0
+  });
+
+  const normalizeTradableQuantity = (activeSpec, quantityRaw) => {
+    const { step } = getQtyRules(activeSpec);
+    return roundToStepFloor(quantityRaw, step);
+  };
+
+  const calculateForexPipValuePerLotUSD = (activeSpec, entry, contractSize = activeSpec.contractSize) => {
+    const pipValueInQuote = activeSpec.pipSize * contractSize;
+    return convertCurrencyToUSD(pipValueInQuote, activeSpec.quoteCurrency, {
+      referencePrice: entry,
+      referenceBaseCurrency: activeSpec.baseCurrency,
+      referenceQuoteCurrency: activeSpec.quoteCurrency
+    });
+  };
+
+  const calculateForexNotionalUSD = (activeSpec, entry, lots, contractSize = activeSpec.contractSize) => {
+    const units = lots * contractSize;
+    if (activeSpec.baseCurrency === "USD") return units;
+    if (activeSpec.quoteCurrency === "USD" || activeSpec.quoteCurrency === "USDT") return units * entry;
+    const quoteNotional = units * entry;
+    return convertCurrencyToUSD(quoteNotional, activeSpec.quoteCurrency, {
+      referencePrice: entry,
+      referenceBaseCurrency: activeSpec.baseCurrency,
+      referenceQuoteCurrency: activeSpec.quoteCurrency
+    });
+  };
+
+  const calculateRiskPerUnitUSD = (activeSpec, entry, stopPrice, contract) => {
+    const priceDiff = Math.abs(entry - stopPrice);
+    if (!Number.isFinite(priceDiff) || priceDiff <= 0) return { errorCode: "price_diff_zero", errorMessage: "Price difference is zero" };
+
+    if (activeSpec.calcModel === "forex") {
+      const pipDistance = priceDiff / activeSpec.pipSize;
+      const pipValuePerLotUSD = calculateForexPipValuePerLotUSD(activeSpec, entry, contract);
+      if (!Number.isFinite(pipValuePerLotUSD) || pipValuePerLotUSD <= 0) {
+        return { errorCode: "fx_conversion_unavailable", errorMessage: "FX conversion unavailable" };
+      }
+      return { value: pipDistance * pipValuePerLotUSD };
+    }
+
+    const convertedContract = convertCurrencyToUSD(contract, activeSpec.quoteCurrency, entry);
+    if (!Number.isFinite(convertedContract) || convertedContract <= 0) {
+      return { errorCode: "invalid_contract", errorMessage: "Invalid contract size" };
+    }
+    return { value: priceDiff * convertedContract };
+  };
+
+  const calculateNotionalUSD = (activeSpec, entry, quantity, contract) => {
+    if (activeSpec.calcModel === "forex") return calculateForexNotionalUSD(activeSpec, entry, quantity, contract);
+    return entry * quantity * convertCurrencyToUSD(contract, activeSpec.quoteCurrency, entry);
+  };
+
+  const validateTradableQuantity = (activeSpec, quantityRaw, quantity, notional) => {
+    const rules = getQtyRules(activeSpec);
+    if (!Number.isFinite(quantityRaw) || quantityRaw <= 0) return { valid: false, errorCode: "position_size_too_small", errorMessage: "Position size too small" };
+    if (!Number.isFinite(quantity) || quantity <= 0) return { valid: false, errorCode: "below_step_size", errorMessage: "Below minimum size" };
+    if (rules.min && quantity < rules.min) return { valid: false, errorCode: "min_qty", errorMessage: "Minimum size not reached" };
+    if (rules.minNotional && Number.isFinite(notional) && notional < rules.minNotional) return { valid: false, errorCode: "min_notional", errorMessage: "Minimum notional not reached" };
+    return { valid: true, errorCode: "", errorMessage: "" };
+  };
+
+  const formatFixed = (value, decimals) => {
+    if (!Number.isFinite(value)) return "";
+    return value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  };
+
+  const formatPercent = (value, decimals = 1) => {
+    if (!Number.isFinite(value)) return "—";
+    return `${value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}%`;
+  };
+
+  /* ============================================================
+     MARKET PRICE FORMATTING SYSTEM
+     Central visible-price formatting for all markets.
+     Forex: 5 decimals, JPY pairs: 3 decimals.
+     Crypto: Binance tick precision, never default-truncate to 2 decimals.
+     Stocks/Indices/Commodities: instrument priceDecimals/tick precision.
+     ============================================================ */
+
+  const trimFixedPrice = (value, decimals, minDecimals = 0) => {
+    if (!Number.isFinite(value)) return "";
+    const fixed = value.toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+
+    if (decimals <= minDecimals) return fixed;
+
+    const parts = fixed.split(".");
+    if (parts.length < 2) return fixed;
+
+    let fraction = parts[1];
+    while (fraction.length > minDecimals && fraction.endsWith("0")) {
+      fraction = fraction.slice(0, -1);
+    }
+
+    return fraction ? `${parts[0]}.${fraction}` : parts[0];
+  };
+
+  const marketPriceDecimals = (activeSpec = spec()) => {
+    if (!activeSpec) return 2;
+
+    if (activeSpec.market === MARKET.FOREX) {
+      return activeSpec.quoteCurrency === "JPY" ? 3 : 5;
+    }
+
+    if (activeSpec.market === MARKET.CRYPTO) {
+      if (Number.isFinite(activeSpec.priceDecimals)) return activeSpec.priceDecimals;
+      if (Number.isFinite(activeSpec.tickSize) && activeSpec.tickSize > 0) return decimalPlaces(activeSpec.tickSize);
+      return 2;
+    }
+
+    if (Number.isFinite(activeSpec.priceDecimals)) return activeSpec.priceDecimals;
+    if (Number.isFinite(activeSpec.tickSize) && activeSpec.tickSize > 0) return decimalPlaces(activeSpec.tickSize);
+
+    return 2;
+  };
+
+  const formatMarketPrice = (value, activeSpec = spec(), options = {}) => {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return "";
+
+    const decimals = marketPriceDecimals(activeSpec);
+    const keepFixed = Boolean(options.keepFixed);
+    const minDecimals = keepFixed ? decimals : (activeSpec && activeSpec.market === MARKET.CRYPTO ? 0 : decimals);
+
+    return trimFixedPrice(numeric, decimals, minDecimals);
+  };
+
+  const compact = (raw) => {
+    const v = numberValue(raw);
+    if (!raw) return "";
+    if (Math.abs(v) >= 1000000) return `${Number((v / 1000000).toFixed(1))}m`;
+    if (Math.abs(v) >= 1000)    return `${Number((v / 1000).toFixed(1))}k`;
+    return v.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  };
+
+  const trimNumericToken = (value, decimals) => {
+    return Number(value.toFixed(decimals)).toLocaleString("en-US", { maximumFractionDigits: decimals });
+  };
+
+  const formatCompactNumber = (value, decimals = 2) => {
+    if (!Number.isFinite(value)) return "";
+    const abs = Math.abs(value);
+    if (abs >= 1000000000) return `${trimNumericToken(value / 1000000000, decimals)}b`;
+    if (abs >= 1000000) return `${trimNumericToken(value / 1000000, decimals)}m`;
+    if (abs >= 100000) return `${trimNumericToken(value / 1000, 1)}k`;
+    return value.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+  };
+
+  const formatMoney = (value, mode = "exact") => {
+    if (!Number.isFinite(value)) return "$0";
+    if (mode === "compact") {
+      const abs = Math.abs(value);
+      if (abs >= 1000000) return `$${formatCompactNumber(value, 2)}`;
+      if (abs >= 10000) return `$${formatCompactNumber(value, 1)}`;
+      return `$${Math.round(value).toLocaleString("en-US")}`;
+    }
+    return `$${Math.round(value).toLocaleString("en-US")}`;
+  };
+
+  const formatQuantity = (value, mode = "exact") => {
+    if (!Number.isFinite(value)) return "0.00";
+    const decimals = spec().quantityDecimals;
+    if (mode === "hero") {
+      const abs = Math.abs(value);
+      if (abs >= 1000000) return formatCompactNumber(value, 2);
+      if (spec().market === MARKET.CRYPTO && abs >= 100000) return formatCompactNumber(value, 1);
+    }
+    return value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  };
+
+  const heroOpticalScore = (text) => {
+    return String(text || "").split("").reduce((score, char) => {
+      if (/[0]/.test(char)) return score + 1.12;
+      if (/[23689]/.test(char)) return score + 1.04;
+      if (/[457]/.test(char)) return score + .96;
+      if (/[1]/.test(char)) return score + .56;
+      if (/[kmb]/i.test(char)) return score + .9;
+      if (char === "," || char === ".") return score + .32;
+      return score + 1;
+    }, 0);
+  };
+
+  const heroNumberScale = (text) => {
+    const token = String(text || "");
+    const score = heroOpticalScore(token);
+    if (/[kmb]$/i.test(token)) return "compact-token";
+    if (score >= 9.3) return "micro";
+    if (score >= 7.4) return "dense";
+    if (score >= 5.6) return "compact";
+    return "default";
+  };
+
+  const heroNumberDensity = (text) => heroOpticalScore(text) >= 7.9 ? "wide" : "normal";
+
+  const forexLotTypeLabel = (value) => {
+    if (value === 100000) return "Standard Lot";
+    if (value === 10000) return "Mini Lot";
+    if (value === 1000) return "Micro Lot";
+    return "Custom Lot";
+  };
+
+  const forexLotLabel = (value) => {
+    if (value === 100000) return "100k Units";
+    if (value === 10000) return "10k Units";
+    if (value === 1000) return "1k Units";
+    return `${compact(String(value))} Units`;
+  };
+
+  const cycleForexLotSize = () => {
+    if (!hasAsset() || spec().market !== MARKET.FOREX) return;
+    const current = numberValue(state.values.contract) || spec().contractSize || FOREX_LOT_SIZES[0];
+    const index = FOREX_LOT_SIZES.indexOf(current);
+    const next = FOREX_LOT_SIZES[(index + 1 + FOREX_LOT_SIZES.length) % FOREX_LOT_SIZES.length];
+    state.values.contract = String(next);
+    renderLiveCalculation();
+  };
+
+  const isContractEditable = () => !hasAsset() || [MARKET.INDICES, MARKET.COMMODITIES].includes(spec().market);
+  const isContractCyclable = () => hasAsset() && spec().market === MARKET.FOREX;
+
+  const handleContractRowAction = () => {
+    if (isContractCyclable()) {
+      cycleForexLotSize();
+      return;
+    }
+    if (isContractEditable()) openContractModal();
+  };
+
+  const formatContractValue = () => {
+    if (!hasAsset() && !hasManualCalculationInput()) return "";
+    const raw = state.values.contract;
+    if (!raw) return "";
+    const value = numberValue(raw);
+    const number = compact(raw);
+    if (spec().market === MARKET.FOREX) return `${forexLotLabel(value)} ›`;
+    if (spec().market === MARKET.STOCKS) return `${number}`;
+    if (spec().market === MARKET.CRYPTO) return `${number}`;
+    return `${number} ›`;
+  };
+
+
+  const marketDistanceMetaMode = (activeSpec = spec()) => {
+    if (activeSpec.market === MARKET.FOREX) return STOP_MODE.PIPS;
+    if (activeSpec.market === MARKET.INDICES || activeSpec.market === MARKET.COMMODITIES) return STOP_MODE.POINTS;
+    return STOP_MODE.PERCENT;
+  };
+
+  const formatStopDistanceMeta = (calc = state._calc || readCalculationState()) => {
+    const activeSpec = spec();
+    const distance = Number(calc && calc.distance) || 0;
+    const entry = Number(calc && calc.entry) || entryPrice();
+    if (!distance || !entry) return "Exit Line";
+
+    const metaMode = marketDistanceMetaMode(activeSpec);
+    if (metaMode === STOP_MODE.PIPS) {
+      const pips = distance / (activeSpec.pipSize || 0.0001);
+      return `${formatFixed(pips, 1)} Pips`;
+    }
+
+    if (metaMode === STOP_MODE.POINTS) {
+      const points = distance / (activeSpec.pointSize || 1);
+      return `${formatFixed(points, 1)} Points`;
+    }
+
+    return `${formatFixed((distance / entry) * 100, 2)}%`;
+  };
+
+  const stopMetaLabel = (calc = state._calc || readCalculationState()) => {
+    if (!calc.stopIsPlaced) return "Exit Line";
+    if (!calc.isStopValid) return `Invalid for ${state.direction === "long" ? "Long" : "Short"}`;
+    if (state.stopMode === STOP_MODE.PRICE) return formatStopDistanceMeta(calc);
+    const stopPrice = calc.stopPrice || stopPriceFromMode();
+    return stopPrice ? formatMarketPrice(stopPrice, spec(), { keepFixed:true }) : "Stop Price";
+  };
+
+  const ensureValidStopMode = () => {
+    const allowed = spec().stopModes;
+    if (!allowed.includes(state.stopMode)) state.stopMode = allowed[0];
+  };
+
+  const stopDecimals = () => {
+    ensureValidStopMode();
+    if (state.stopMode === STOP_MODE.PRICE)   return spec().priceDecimals;
+    if (state.stopMode === STOP_MODE.PERCENT) return 2;
+    return 1;
+  };
+
+  const inputDecimals = (field) => {
+    if (field === FIELD.ENTRY) return spec().priceDecimals;
+    if (field === FIELD.STOP)  return stopDecimals();
+    if (field === FIELD.RISK)  return 2;
+    return 0;
+  };
+
+  const allowDecimal = (field) => {
+    if (field === FIELD.BALANCE || field === FIELD.LEVERAGE || field === FIELD.CONTRACT) return false;
+    return fieldConfig[field].allowDecimal;
+  };
+
+  const entryPrice = () => numberValue(state.values.entry);
+
+  const nextStopMode = () => {
+    ensureValidStopMode();
+    const modes = spec().stopModes;
+    return modes[(modes.indexOf(state.stopMode) + 1) % modes.length];
+  };
+
+  const stopDistanceFromMode = (mode = state.stopMode, raw = state.values.stop) => {
+    const entry = entryPrice();
+    const value = numberValue(raw);
+    if (!entry || !raw) return 0;
+    if (mode === STOP_MODE.PRICE)   return Math.abs(entry - value);
+    if (mode === STOP_MODE.PERCENT) return entry * value / 100;
+    if (mode === STOP_MODE.PIPS)    return value * (spec().pipSize || 0.0001);
+    if (mode === STOP_MODE.POINTS)  return value * (spec().pointSize || 1);
+    return 0;
+  };
+
+  const stopPriceFromMode = (mode = state.stopMode, raw = state.values.stop) => {
+    const entry = entryPrice();
+    if (!entry || !raw) return 0;
+    if (mode === state.stopMode && raw === state.values.stop && state.stopAnchorDistance) {
+      const anchoredPrice = stopPriceFromDistance(stopAnchorDistanceValue());
+      if (anchoredPrice > 0) return anchoredPrice;
+    }
+    if (mode === STOP_MODE.PRICE) return roundToNearestTick(numberValue(raw), spec().tickSize || Number(`1e-${marketPriceDecimals(spec())}`));
+    const distance = stopDistanceFromMode(mode, raw);
+    return stopPriceFromDistance(distance);
+  };
+
+  const stopRawFromPrice = (targetMode, stopPrice, sourceDistance = null) => {
+    const entry = entryPrice();
+    const distance = Number.isFinite(sourceDistance) && sourceDistance > 0 ? sourceDistance : Math.abs(entry - stopPrice);
+    if (!entry || !stopPrice || !distance) return "";
+    if (targetMode === STOP_MODE.PRICE)   return String(Number(stopPrice.toFixed(marketPriceDecimals(spec()))));
+    if (targetMode === STOP_MODE.PERCENT) return String(Number(((distance / entry) * 100).toFixed(2)));
+    if (targetMode === STOP_MODE.PIPS)    return String(Number((distance / (spec().pipSize || 0.0001)).toFixed(1)));
+    if (targetMode === STOP_MODE.POINTS)  return String(Number((distance / (spec().pointSize || 1)).toFixed(1)));
+    return "";
+  };
+
+  const stopAnchorDistanceValue = () => {
+    const value = numberValue(state.stopAnchorDistance);
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  };
+
+  const stopPriceFromDistance = (distance) => {
+    const entry = entryPrice();
+    if (!entry || !Number.isFinite(distance) || distance <= 0) return 0;
+    const rawPrice = state.direction === "long" ? entry - distance : entry + distance;
+    return roundToNearestTick(rawPrice, spec().tickSize || Number(`1e-${marketPriceDecimals(spec())}`));
+  };
+
+  const setStopAnchorFromCurrentValue = ({ lockFromDisplay = false } = {}) => {
+    const entry = entryPrice();
+    const raw = state.values.stop;
+    if (!entry || !raw) {
+      clearStopAnchor();
+      return;
+    }
+
+    if (lockFromDisplay && state.stopAnchorDistance) return;
+
+    const distance = stopDistanceFromMode(state.stopMode, raw);
+    const price = stopPriceFromDistance(distance);
+    state.stopAnchorDistance = distance > 0 ? String(distance) : "";
+    state.stopAnchorPrice = price > 0 ? String(price) : "";
+    state.stopAnchorMode = distance > 0 ? state.stopMode : "";
+  };
+
+  const clearStopAnchor = () => {
+    state.stopAnchorPrice = "";
+    state.stopAnchorDistance = "";
+    state.stopAnchorMode = "";
+  };
+
+  const commitDraft = ({ preserveStopAnchor = false } = {}) => {
+    const field = state.activeField;
+    if (!isValidDraft(field, state.draft)) state.draft = state.lastValidDraft;
+    state.values[field] = normalizeDraft(field, state.draft);
+
+    if (field === FIELD.STOP) {
+      setStopAnchorFromCurrentValue({ lockFromDisplay: preserveStopAnchor });
+    }
+
+    if (field === FIELD.ENTRY) {
+      clearStopAnchor();
+      setStopAnchorFromCurrentValue();
+    }
+  };
+
+  const prepareDraft = (field) => {
+    state.activeField = field;
+    state.draft = state.values[field] || "";
+    state.lastValidDraft = state.draft;
+  };
+
+  const convertStopMode = () => {
+    commitDraft({ preserveStopAnchor: true });
+
+    const entry = entryPrice();
+    const derivedDistance = stopDistanceFromMode(state.stopMode, state.values.stop);
+    const distance = stopAnchorDistanceValue() || derivedDistance;
+    const stopPrice = stopPriceFromDistance(distance);
+
+    const canConvertStop = Boolean(
+      entry > 0 &&
+      state.values.stop &&
+      distance > 0 &&
+      stopPrice > 0 &&
+      isValidStopForDirection(stopPrice, entry)
+    );
+
+    state.stopMode = nextStopMode();
+    state.values.stop = canConvertStop ? stopRawFromPrice(state.stopMode, stopPriceFromDistance(distance), distance) : "";
+    state.stopAnchorDistance = canConvertStop ? String(distance) : "";
+    state.stopAnchorPrice = canConvertStop ? String(stopPriceFromDistance(distance)) : "";
+    state.stopAnchorMode = canConvertStop ? (state.stopAnchorMode || state.stopMode) : "";
+    prepareDraft(FIELD.STOP);
+    render();
+  };
+
+  const convertRiskMode = () => {
+    commitDraft();
+    const balance = numberValue(state.values.balance);
+    const value   = numberValue(state.values.risk);
+    const hasConvertibleRisk = Boolean(balance > 0 && value > 0);
+
+    if (state.riskMode === RISK_MODE.AMOUNT) {
+      state.riskMode = RISK_MODE.PERCENT;
+      if (hasConvertibleRisk) {
+        const pct = Number(((value / balance) * 100).toFixed(2));
+        state.values.risk = pct <= 100 ? String(pct) : "";
+      } else {
+        state.values.risk = "";
+      }
+    } else {
+      state.riskMode = RISK_MODE.AMOUNT;
+      state.values.risk = hasConvertibleRisk ? String(Number((balance * value / 100).toFixed(2))) : "";
+    }
+    prepareDraft(FIELD.RISK);
+    render();
+  };
+
+  const stopModeSuffix = () => {
+    if (state.stopMode === STOP_MODE.PERCENT) return "%";
+    if (state.stopMode === STOP_MODE.PIPS) return "pips";
+    if (state.stopMode === STOP_MODE.POINTS) return "pts";
+    return "";
+  };
+
+  const calcModalContextLabel = (field) => {
+    if (field === FIELD.STOP) {
+      if (state.stopMode === STOP_MODE.PRICE) return "Stop Loss · Price";
+      if (state.stopMode === STOP_MODE.PERCENT) return "Stop Loss · Percent";
+      if (state.stopMode === STOP_MODE.PIPS) return "Stop Loss · Pips";
+      if (state.stopMode === STOP_MODE.POINTS) return "Stop Loss · Points";
+    }
+    if (field === FIELD.RISK) {
+      return state.riskMode === RISK_MODE.AMOUNT ? "Risk · Amount" : "Risk · Percent";
+    }
+    return fieldConfig[field].label;
+  };
+
+  const displayParts = (field, raw = state.values[field], location = "row") => {
+    if (!raw) {
+      if (location === "modal" && field === FIELD.STOP) return { prefix: "", number: "", suffix: stopModeSuffix() };
+      if (location === "modal" && field === FIELD.RISK) {
+        return state.riskMode === RISK_MODE.AMOUNT
+          ? { prefix: "$", number: "", suffix: "" }
+          : { prefix: "", number: "", suffix: "%" };
+      }
+      if (location === "modal" && field === FIELD.BALANCE) return { prefix: "$", number: "", suffix: "" };
+      if (location === "modal" && field === FIELD.LEVERAGE) return { prefix: "", number: "", suffix: "x" };
+      return { prefix: "", number: "", suffix: "" };
+    }
+    const value = numberValue(raw);
+
+    if (field === FIELD.ENTRY)
+      return { prefix: "", number: location === "modal" ? raw : formatMarketPrice(value, spec(), { keepFixed:true }), suffix: "" };
+
+    if (field === FIELD.STOP) {
+      if (state.stopMode === STOP_MODE.PRICE)   return { prefix: "", number: location === "modal" ? raw : formatMarketPrice(value, spec(), { keepFixed:true }), suffix: "" };
+      if (state.stopMode === STOP_MODE.PERCENT) return { prefix: "", number: raw, suffix: "%" };
+      if (state.stopMode === STOP_MODE.PIPS)    return { prefix: "", number: raw, suffix: "pips" };
+      if (state.stopMode === STOP_MODE.POINTS)  return { prefix: "", number: raw, suffix: "pts" };
+    }
+
+    if (field === FIELD.RISK) {
+      if (state.riskMode === RISK_MODE.AMOUNT) return { prefix: "$", number: location === "modal" ? raw : compact(raw), suffix: "" };
+      return { prefix: "", number: raw, suffix: "%" };
+    }
+
+    if (field === FIELD.BALANCE)  return { prefix: "$", number: location === "modal" ? raw : compact(raw), suffix: "" };
+    if (field === FIELD.LEVERAGE) return { prefix: "", number: raw, suffix: "x" };
+    if (field === FIELD.CONTRACT) return { prefix: "", number: location === "modal" ? raw : compact(raw), suffix: "" };
+
+    return { prefix: "", number: raw, suffix: "" };
+  };
+
+  const rowText = (field) => {
+    const parts = displayParts(field, state.values[field], "row");
+    if (!parts.number) return "";
+    if (field === FIELD.CONTRACT) return formatContractValue();
+    return `${parts.prefix}${parts.number}${parts.suffix ? " " + parts.suffix : ""}`;
+  };
+
+  const normalizeCopyNumber = (value, decimals = null) => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "";
+    if (decimals === null) return String(n);
+    return Number(n.toFixed(decimals)).toString();
+  };
+
+  const rawCopyValue = (source) => {
+    const calc = state._calc || readCalculationState();
+
+    if (source === "hero") {
+      if (!calc.canCalculate || !Number.isFinite(calc.quantity)) return "";
+      return normalizeCopyNumber(calc.quantity, spec().quantityDecimals);
+    }
+
+    if (source === "details-quantity") {
+      if (!calc.canCalculate || !Number.isFinite(calc.quantity)) return "";
+      return normalizeCopyNumber(calc.quantity, spec().quantityDecimals);
+    }
+
+    if (source === "calc-position-value") {
+      if (!calc.canCalculate || !Number.isFinite(calc.positionValue)) return "";
+      return normalizeCopyNumber(Math.round(calc.positionValue), 0);
+    }
+
+    if (source === "details-position-value") {
+      if (!calc.canCalculate || !Number.isFinite(calc.positionValue)) return "";
+      return normalizeCopyNumber(Math.round(calc.positionValue), 0);
+    }
+
+    if (source === "details-stop-loss") {
+      if (!state.values.stop) return "";
+      const stopPrice = calc.stopPrice || stopPriceFromMode();
+      return stopPrice ? normalizeCopyNumber(stopPrice, marketPriceDecimals(spec())) : "";
+    }
+
+    return "";
+  };
+
+  const writeClipboard = (text) => {
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    let success = false;
+    try {
+      success = document.execCommand("copy");
+    } catch (_) {
+      success = false;
+    }
+
+    document.body.removeChild(textarea);
+    return Promise.resolve(success);
+  };
+
+  const flashCopyTarget = (node) => {
+    if (!node) return;
+    node.classList.remove("copy-flash");
+    void node.offsetWidth;
+    node.classList.add("copy-flash");
+  };
+
+  const handleCopyTap = (event) => {
+    const node = event.target.closest("[data-copy-source]");
+    if (!node) return;
+    const value = rawCopyValue(node.dataset.copySource);
+    if (!value) return;
+    writeClipboard(value).then(success => {
+      if (success) flashCopyTarget(node);
+    });
+  };
+
+  const canAppendToDraft = (field, draft, char) => {
+    if (char === ".") return allowDecimal(field) && !draft.includes(".");
+    if (!/^\d$/.test(char)) return false;
+    const next = draft === "0" ? char : draft + char;
+    if (next.includes(".")) {
+      const decimals = next.split(".")[1] || "";
+      if (decimals.length > inputDecimals(field)) return false;
+    }
+    return true;
+  };
+
+  const isValidDraft = (field, draft) => {
+    if (draft === "") return true;
+    if (draft === ".") return false;
+    const value = Number(draft);
+    if (!Number.isFinite(value)) return false;
+    if (value <= 0) return false;
+    if (field === FIELD.RISK && state.riskMode === RISK_MODE.PERCENT && value > 100) return false;
+    if (field === FIELD.STOP && state.stopMode === STOP_MODE.PERCENT && value > 99)  return false;
+    return true;
+  };
+
+  const normalizeDraft = (field, draft) => {
+    if (draft === "") return "";
+    if (draft.endsWith(".")) draft = draft.slice(0, -1);
+    const value = Number(draft);
+    if (!Number.isFinite(value)) return "";
+    if (!allowDecimal(field)) return String(Math.round(value));
+    if (field === FIELD.ENTRY || (field === FIELD.STOP && state.stopMode === STOP_MODE.PRICE)) {
+      return String(roundToNearestTick(value, spec().tickSize || Number(`1e-${marketPriceDecimals(spec())}`)));
+    }
+    return String(Number(value.toFixed(inputDecimals(field))));
+  };
+
+  const switchField = (field) => {
+    if (field === state.activeField) return;
+    commitDraft();
+    prepareDraft(field);
+    render();
+  };
+
+  const inputKey = (key) => {
+    const field = state.activeField;
+    if ([FIELD.ENTRY, FIELD.STOP, FIELD.RISK, FIELD.BALANCE, FIELD.LEVERAGE].includes(field)) state.manualTouched = true;
+    if (key === "back") {
+      state.draft = state.draft.slice(0, -1);
+      if (isValidDraft(field, state.draft)) {
+        state.lastValidDraft = state.draft;
+        state.values[field] = normalizeDraft(field, state.draft);
+        if (field === FIELD.STOP || field === FIELD.ENTRY) setStopAnchorFromCurrentValue();
+      }
+      render();
+      return;
+    }
+    if (!canAppendToDraft(field, state.draft, key)) return;
+    if (key === ".") {
+      state.draft = state.draft ? `${state.draft}.` : "0.";
+    } else {
+      state.draft = (!state.draft || state.draft === "0") ? key : state.draft + key;
+    }
+    if (isValidDraft(field, state.draft)) {
+      state.lastValidDraft = state.draft;
+      state.values[field] = normalizeDraft(field, state.draft);
+      if (field === FIELD.STOP || field === FIELD.ENTRY) setStopAnchorFromCurrentValue();
+    }
+    render();
+  };
+
+  const riskAmount = () => {
+    if (!state.values.risk) return 0;
+    const riskRaw = numberValue(state.values.risk);
+    if (state.riskMode === RISK_MODE.PERCENT) {
+      if (!state.values.balance) return 0;
+      return numberValue(state.values.balance) * riskRaw / 100;
+    }
+    return riskRaw;
+  };
+
+  const isValidStopForDirection = (stopPrice, entry = entryPrice()) => {
+    if (!entry || !stopPrice) return false;
+    return state.direction === "long" ? stopPrice < entry : stopPrice > entry;
+  };
+
+  const minimumStopDistance = (activeSpec = spec()) => {
+    if (activeSpec.tickSize && activeSpec.tickSize > 0) return activeSpec.tickSize;
+    if (activeSpec.pipSize && activeSpec.pipSize > 0) return activeSpec.pipSize / 10;
+    return Number(`1e-${activeSpec.priceDecimals || 2}`);
+  };
+
+  const isStopDistanceTooTight = (distance, activeSpec = spec()) => {
+    if (!Number.isFinite(distance) || distance <= 0) return true;
+    return distance < minimumStopDistance(activeSpec);
+  };
+
+  /* Core calculation reader. Hardened in Pass 57A with instrument rules, tick steps and broker-ready validation. */
+  const readCalculationState = () => {
+    ensureValidStopMode();
+
+    const activeSpec = spec();
+    const entry = roundToNearestTick(entryPrice(), activeSpec.tickSize || Number(`1e-${marketPriceDecimals(activeSpec)}`));
+    const stopPrice = stopPriceFromMode();
+    const riskTarget = riskAmount();
+    const contract = numberValue(state.values.contract);
+    const leverage = numberValue(state.values.leverage);
+    const balance = numberValue(state.values.balance);
+    const stopIsPlaced = Boolean(state.values.stop);
+    const isStopValid = stopIsPlaced && isValidStopForDirection(stopPrice, entry);
+    const distance = isStopValid ? Math.abs(entry - stopPrice) : 0;
+    const stopPct = entry > 0 && distance > 0 ? distance / entry * 100 : 0;
+    const accountRiskPct = balance > 0 && riskTarget > 0 ? riskTarget / balance * 100 : 0;
+
+    const baseState = {
+      ...emptyCalculationState(),
+      entry,
+      stopPrice,
+      stopIsPlaced,
+      isStopValid,
+      risk: riskTarget,
+      contract,
+      leverage,
+      balance,
+      distance,
+      stopPct,
+      accountRiskPct
+    };
+
+    if (stopIsPlaced && isStopValid && isStopDistanceTooTight(distance, activeSpec)) {
+      return { ...baseState, errorCode: "stop_too_tight", errorMessage: "Stop too tight" };
+    }
+
+    const hasCoreInputs = entry > 0 && stopPrice > 0 && riskTarget > 0 && contract > 0 && leverage >= 1 && isStopValid;
+    if (!hasCoreInputs) return baseState;
+
+    const riskPerUnit = calculateRiskPerUnitUSD(activeSpec, entry, stopPrice, contract);
+    if (riskPerUnit.errorCode || !Number.isFinite(riskPerUnit.value) || riskPerUnit.value <= 0) {
+      return { ...baseState, errorCode: riskPerUnit.errorCode || "invalid_risk_per_unit", errorMessage: riskPerUnit.errorMessage || "Invalid risk per unit" };
+    }
+
+    const quantityRaw = riskTarget / riskPerUnit.value;
+    const quantity = normalizeTradableQuantity(activeSpec, quantityRaw);
+    const positionValue = calculateNotionalUSD(activeSpec, entry, quantity, contract);
+    const qtyCheck = validateTradableQuantity(activeSpec, quantityRaw, quantity, positionValue);
+    if (!qtyCheck.valid) {
+      return { ...baseState, quantityRaw, quantity, positionValue: Number.isFinite(positionValue) ? positionValue : 0, errorCode: qtyCheck.errorCode, errorMessage: qtyCheck.errorMessage };
+    }
+
+    if (!Number.isFinite(positionValue) || positionValue <= 0) {
+      return { ...baseState, quantityRaw, quantity, errorCode: "invalid_notional", errorMessage: "Invalid notional" };
+    }
+
+    const margin = positionValue / leverage;
+    const marginInsufficient = balance > 0 && margin > balance;
+    const marginDeficit = marginInsufficient ? margin - balance : 0;
+    const actualRisk = quantity * riskPerUnit.value;
+    const riskDelta = riskTarget - actualRisk;
+    const leverageUsed = balance > 0 ? positionValue / balance : 0;
+    const marginPct = balance > 0 ? margin / balance * 100 : 0;
+
+    return {
+      ...baseState,
+      canCalculate: true,
+      quantity,
+      quantityRaw,
+      positionValue,
+      margin,
+      marginInsufficient,
+      marginDeficit,
+      leverageUsed,
+      marginPct,
+      actualRisk,
+      riskDelta,
+      riskPerUnitUSD: riskPerUnit.value
+    };
+  };
+
+  const calculationErrorLabel = (calc = {}) => {
+    const labels = {
+      invalid_risk_per_unit: "Check Inputs",
+      price_diff_zero: "Check Stop",
+      fx_conversion_unavailable: "FX Rate Missing",
+      invalid_contract: "Check Contract",
+      position_size_too_small: "Size Too Small",
+      below_step_size: "Below Minimum Size",
+      min_qty: "Below Minimum Size",
+      min_notional: "Below Minimum Notional",
+      invalid_notional: "Check Notional",
+      margin_exceeds_balance: "Insufficient Margin",
+      stop_too_tight: "Stop Too Tight"
+    };
+    return labels[calc.errorCode] || calc.errorMessage || "Check Inputs";
+  };
+
+  /* Calculation feedback model consumed by the Hero System. */
+  const calculationFeedbackState = (calc = emptyCalculationState()) => {
+    const hasEntry = Number(state.values.entry) > 0;
+    const hasStop = Boolean(state.values.stop);
+    const hasRisk = Number(state.values.risk) > 0;
+    const hasBalance = Number(state.values.balance) > 0;
+    const hasContract = Number(state.values.contract) > 0;
+    const hasLeverage = Number(state.values.leverage) >= 1;
+    const hasTradeIntent = Boolean(hasAsset() || state.manualTouched || hasEntry || hasStop || hasRisk || hasBalance);
+    const hasSizingInputs = hasEntry && hasStop && hasRisk && hasBalance;
+
+    if (!hasTradeIntent) {
+      return { label: "Set Up Trade ›", state: "incomplete", disabled: true };
+    }
+
+    if (calc.canCalculate) {
+      return calc.marginInsufficient
+        ? { label: "Insufficient Margin ›", state: "invalid", disabled: false }
+        : { label: "Position Details ›", state: "ready", disabled: false };
+    }
+
+    if (calc.stopIsPlaced && !calc.isStopValid) {
+      return { label: "Invalid Stop ›", state: "invalid", disabled: true };
+    }
+
+    if (calc.errorCode) {
+      return { label: `${calculationErrorLabel(calc)} ›`, state: "invalid", disabled: true };
+    }
+
+    if (hasSizingInputs && !hasContract) {
+      return { label: "Select Contract ›", state: "invalid", disabled: true };
+    }
+
+    if (hasSizingInputs && hasContract && !hasLeverage) {
+      return { label: "Set Leverage ›", state: "invalid", disabled: true };
+    }
+
+    return { label: "Set Up Trade ›", state: "incomplete", disabled: true };
+  };
+
+  const renderCalculationState = (calc = emptyCalculationState()) => {
+    renderAssetContext();
+
+    const heroNumber = document.querySelector("[data-hero-number]");
+    if (heroNumber) {
+      const heroText = calc.canCalculate && Number.isFinite(calc.quantity)
+        ? formatQuantity(calc.quantity, "hero")
+        : "0.00";
+      heroNumber.textContent = heroText;
+      heroNumber.dataset.scale = heroNumberScale(heroText);
+      heroNumber.dataset.density = heroNumberDensity(heroText);
+    }
+
+    const positionValueNode = document.querySelector("[data-position-value]");
+    if (positionValueNode) {
+      positionValueNode.textContent = calc.canCalculate
+        ? formatMoney(calc.positionValue || 0, "compact")
+        : "$0";
+    }
+
+    const stopMeta = document.querySelector("[data-stop-meta]");
+    if (stopMeta) {
+      stopMeta.textContent = stopMetaLabel(calc);
+    }
+
+    let riskMeta = "Max Loss";
+    if (state.values.risk && state.values.balance) {
+      riskMeta = state.riskMode === RISK_MODE.PERCENT
+        ? `$${Math.round(calc.canCalculate ? calc.actualRisk : calc.risk).toLocaleString("en-US")} Max Loss`
+        : `${calc.accountRiskPct.toFixed(2)}% Account Risk`;
+    }
+
+    const riskMetaNode = document.querySelector("[data-risk-meta]");
+    if (riskMetaNode) riskMetaNode.textContent = riskMeta;
+
+    const detailsAction = document.querySelector(".hero-footer__action");
+    if (detailsAction) {
+      const feedback = calculationFeedbackState(calc);
+      detailsAction.textContent = feedback.label;
+      detailsAction.dataset.state = feedback.state;
+      detailsAction.classList.toggle("is-disabled", feedback.disabled);
+    }
+
+    state._calc = calc;
+  };
+
+
+  const calculate = () => {
+    renderCalculationState(readCalculationState());
+  };
+
+
+  const detailsStopLossText = (calc = state._calc || {}) => {
+    if (!state.values.stop) return "—";
+    const stopPrice = calc.stopPrice || stopPriceFromMode();
+    return stopPrice ? formatMarketPrice(stopPrice, spec(), { keepFixed:true }) : "—";
+  };
+
+  const renderDetails = () => {
+    const c = state._calc || {};
+    const dir = state.direction === "long" ? "Long" : "Short";
+    const lev = numberValue(state.values.leverage);
+    const quantity = c.quantity || 0;
+
+    document.querySelector("[data-details-title]").textContent          = "Position Details";
+    document.querySelector("[data-details-sub]").textContent            = `${activeAssetDisplayLabel() || "Manual CFD"} · ${dir} · ${lev}x`;
+    document.querySelector("[data-details-unit]").textContent           = spec().qtyUnit;
+    document.querySelector("[data-details-quantity]").textContent       = Number.isFinite(quantity) ? formatQuantity(quantity, "exact") : "0.00";
+    document.querySelector("[data-details-position-value]").textContent = formatMoney(c.positionValue || 0, "exact");
+    document.querySelector("[data-details-margin]").textContent         = formatMoney(c.margin || 0, "exact");
+    const marginExposureNode = document.querySelector("[data-details-margin-exposure]");
+    marginExposureNode.textContent = formatPercent(c.marginPct || 0, 1);
+    marginExposureNode.classList.toggle("is-invalid", Number(c.marginPct) > 100);
+    document.querySelector("[data-details-max-loss]").textContent       = formatMoney(c.actualRisk || c.risk || 0, "exact");
+    document.querySelector("[data-details-account-risk]").textContent   = `${(c.accountRiskPct || 0).toFixed(2)}%`;
+    document.querySelector("[data-details-stop-distance]").textContent  = detailsStopLossText(c);
+  };
+
+  const renderSettingsRows = () => {
+    const balanceNode = document.querySelector('[data-settings-value="balance"]');
+    const riskNode = document.querySelector('[data-settings-value="risk"]');
+    const leverageNode = document.querySelector('[data-settings-value="leverage"]');
+    if (balanceNode) balanceNode.textContent = settingsRowText(FIELD.BALANCE);
+    if (riskNode) riskNode.textContent = settingsRowText(FIELD.RISK);
+    if (leverageNode) leverageNode.textContent = settingsRowText(FIELD.LEVERAGE);
+  };
+
+  const renderSettingsModal = () => {
+    if (!settingsModalCtx) return;
+    const field = settingsState.activeField;
+    const parts = settingsDisplayParts(field, settingsState.draft);
+
+    settingsModalCtx.textContent = settingsFieldConfig[field].label;
+    settingsInputPrefix.textContent = parts.prefix;
+    settingsInputNumber.textContent = parts.number;
+    settingsInputSuffix.textContent = parts.suffix;
+    settingsInputDisplay.classList.toggle("is-empty", !settingsState.draft);
+
+    settingsTabs.forEach(tab => {
+      const isActive = tab.dataset.settingsTab === field;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  };
+
+  const renderRows = () => {
+    document.querySelector('[data-value="entry"]').textContent    = rowText(FIELD.ENTRY);
+    document.querySelector('[data-value="stop"]').textContent     = rowText(FIELD.STOP);
+    document.querySelector('[data-value="risk"]').textContent     = rowText(FIELD.RISK);
+    document.querySelector('[data-value="balance"]').textContent  = rowText(FIELD.BALANCE);
+    document.querySelector('[data-value="leverage"]').textContent = rowText(FIELD.LEVERAGE);
+    document.querySelector('[data-value="contract"]').textContent = rowText(FIELD.CONTRACT);
+
+    const contractRow = document.querySelector('[data-field="contract"]');
+    if (contractRow) {
+      const actionable = isContractEditable() || isContractCyclable();
+      contractRow.setAttribute("aria-disabled", actionable ? "false" : "true");
+      contractRow.tabIndex = actionable ? 0 : -1;
+    }
+  };
+
+  const renderModal = () => {
+    const field = state.activeField;
+    const parts = displayParts(field, state.draft, "modal");
+
+    modalCtx.textContent     = calcModalContextLabel(field);
+    inputPrefix.textContent  = parts.prefix;
+    inputNumber.textContent  = parts.number;
+    inputSuffix.textContent  = parts.suffix;
+
+    inputDisplay.classList.toggle("is-empty", !state.draft);
+
+    tabs.forEach(tab => {
+      const isActive = tab.dataset.tab === field;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  };
+
+  const renderContractModal = () => {
+    const parts = displayParts(FIELD.CONTRACT, state.draft, "modal");
+    if (contractInputNumber) contractInputNumber.textContent = parts.number;
+    if (contractInputDisplay) contractInputDisplay.classList.toggle("is-empty", !state.draft);
+    if (contractContext) {
+      if (hasAsset() && spec().market === MARKET.FOREX) contractContext.textContent = "Standard, mini or micro lot size used for forex position sizing.";
+      else if (hasAsset() && [MARKET.CRYPTO, MARKET.STOCKS].includes(spec().market)) contractContext.textContent = "Fixed 1:1 quantity unit. No contract setup required.";
+      else contractContext.textContent = "Broker contract size.";
+    }
+  };
+
+  const render = () => {
+    renderAssetContext();
+    renderRows();
+    renderSettingsRows();
+    renderModal();
+    renderContractModal();
+    renderSettingsModal();
+    setActiveView(state.activeView);
+    calculate();
+  };
+
+  const renderLiveCalculation = () => {
+    renderAssetContext();
+    renderRows();
+    calculate();
+  };
+
+  const scheduleLiveCalculation = () => {
+    const token = state.renderToken;
+    const guardedRender = () => {
+      if (token !== state.renderToken) return;
+      renderLiveCalculation();
+    };
+    guardedRender();
+    requestAnimationFrame(guardedRender);
+  };
+
+  const formatSearchPrice = (asset) => {
+    if (asset.market === MARKET.CRYPTO && cryptoDataState.priceMap.has(asset.symbol)) {
+      const livePrice = numberValue(cryptoDataState.priceMap.get(asset.symbol));
+      const activeSpec = assetSpecs[asset.symbol] || asset || specBase.crypto;
+      return livePrice ? formatMarketPrice(livePrice, activeSpec) : "";
+    }
+
+    const assetSpec = assetSpecs[asset.symbol] || asset;
+    const price = numberValue(asset.price);
+    if (!assetSpec || !price) return "";
+    return formatMarketPrice(price, assetSpec);
+  };
+
+  const manualSpecForMarket = (market) => {
+    if (market === MARKET.FOREX) return { ...specBase.forex, baseCurrency:"EUR", quoteCurrency:"USD", manual:true };
+    if (market === MARKET.CRYPTO) return { ...specBase.crypto, manual:true, priceDecimals:8, tickSize:0.00000001, qtyStep:0.00000001, minQty:0.00000001, quantityDecimals:8 };
+    if (market === MARKET.STOCKS) return { ...specBase.stock, manual:true };
+    if (market === MARKET.INDICES) return { ...specBase.index, manual:true };
+    return { ...specBase.commodity, manual:true };
+  };
+
+  /* ============================================================
+     SEARCH SYSTEM
+     Asset search, market tabs and manual market selection.
+     ============================================================ */
+
+  const assetBySymbol = (symbol) => assetCatalog.find(asset => asset.symbol === symbol);
+
+  const searchRightValue = (asset) => {
+    if (asset.market === MARKET.CRYPTO) return formatSearchPrice(asset);
+    return "Manual";
+  };
+
+  const assetRowHTML = (asset) => `
+      <button class="row row--button" type="button" data-select-asset="${asset.symbol}">
+        <span class="row-main">
+          <span class="row-label">${asset.display || asset.symbol}</span>
+          <span class="row-meta">${asset.meta}</span>
+        </span>
+        <span class="row-value">${searchRightValue(asset)}</span>
+      </button>
+    `;
+
+  const customRowHTML = (market) => `
+      <button class="row row--button" type="button" data-select-manual="${market}">
+        <span class="row-main">
+          <span class="row-label">${customLabels[market] || `Custom ${marketLabels[market]}`}</span>
+          <span class="row-meta">Enter broker price</span>
+        </span>
+        <span class="row-value row-value--chevron">›</span>
+      </button>
+    `;
+
+  const groupedAssetRowsHTML = (market) => {
+    const groups = curatedAssetGroups[market] || [];
+    const groupedRows = groups.map(group => {
+      const rows = group.items.map(assetBySymbol).filter(Boolean).map(assetRowHTML).join("");
+      return rows ? `<div class="row-section-label">${group.label}</div>${rows}` : "";
+    }).join("");
+    return `${groupedRows}<div class="row-section-label">Custom</div>${customRowHTML(market)}`;
+  };
+
+  const ensureCryptoAssetSpec = (item) => {
+    if (!item || !item.symbol) return;
+    if (assetSpecs[item.symbol]) return;
+
+    assetSpecs[item.symbol] = applyInstrumentRules(
+      { symbol:item.symbol, market:MARKET.CRYPTO, meta:item.meta || cryptoDisplayName(item.baseAsset || item.symbol), price:cryptoDataState.priceMap.get(item.symbol) || "", spec:"crypto" },
+      {
+        ...specBase.crypto,
+        tickSize: item.tickSize || specBase.crypto.tickSize,
+        priceDecimals: item.priceDecimals ?? specBase.crypto.priceDecimals,
+        qtyStep: item.qtyStep || specBase.crypto.qtyStep,
+        minQty: item.minQty || specBase.crypto.minQty,
+        minNotional: item.minNotional || specBase.crypto.minNotional,
+        quantityDecimals: item.quantityDecimals ?? specBase.crypto.quantityDecimals
+      }
+    );
+  };
+
+  const renderSearch = () => {
+    if (!searchList) return;
+    const query = state.searchQuery.trim().toLowerCase();
+
+    searchTabs.forEach(tab => {
+      const isActive = tab.dataset.marketTab === state.searchMarket;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+
+    if (!query && state.searchMarket !== MARKET.CRYPTO) {
+      searchList.innerHTML = groupedAssetRowsHTML(state.searchMarket);
+      return;
+    }
+
+    if (!query && state.searchMarket === MARKET.CRYPTO) {
+      const rows = cryptoSearchRows(query).map(item => {
+        ensureCryptoAssetSpec(item);
+        return {
+          symbol:item.symbol,
+          display:item.display,
+          market:MARKET.CRYPTO,
+          meta:item.meta,
+          price:cryptoDataState.priceMap.get(item.symbol) || "",
+          spec:"crypto",
+          tickSize:item.tickSize,
+          priceDecimals:item.priceDecimals,
+          qtyStep:item.qtyStep,
+          minQty:item.minQty,
+          minNotional:item.minNotional,
+          quantityDecimals:item.quantityDecimals
+        };
+      }).map(assetRowHTML).join("");
+      searchList.innerHTML = `<div class="row-section-label">Top Perpetuals</div>${rows}<div class="row-section-label">Custom</div>${customRowHTML(MARKET.CRYPTO)}`;
+      return;
+    }
+
+    let assets = [];
+
+    if (state.searchMarket === MARKET.CRYPTO) {
+      assets = cryptoSearchRows(query).map(item => {
+        ensureCryptoAssetSpec(item);
+        return {
+          symbol:item.symbol,
+          display:item.display,
+          market:MARKET.CRYPTO,
+          meta:item.meta,
+          price:cryptoDataState.priceMap.get(item.symbol) || "",
+          spec:"crypto",
+          tickSize:item.tickSize,
+          priceDecimals:item.priceDecimals,
+          qtyStep:item.qtyStep,
+          minQty:item.minQty,
+          minNotional:item.minNotional,
+          quantityDecimals:item.quantityDecimals
+        };
+      });
+    } else {
+      assets = assetCatalog.filter(asset => {
+        const matchesMarket = asset.market === state.searchMarket;
+        const matchesQuery = !query || `${asset.symbol} ${asset.display || ""} ${asset.meta}`.toLowerCase().includes(query);
+        return matchesMarket && matchesQuery;
+      });
+    }
+
+    const rows = assets.map(assetRowHTML).join("");
+    searchList.innerHTML = `${rows}${query ? customRowHTML(state.searchMarket) : ""}`;
+  };
+
+  const setSearchMarket = (market) => {
+    state.searchMarket = market;
+    renderSearch();
+    const searchBody = searchLayer.querySelector("[data-search-body]");
+    if (searchBody) searchBody.scrollTop = 0;
+
+    if (market === MARKET.CRYPTO && searchLayer.classList.contains("is-open")) {
+      ensureCryptoIndex();
+      startCryptoPriceRefresh();
+    } else {
+      stopCryptoPriceRefresh();
+    }
+  };
+
+  const moveSearchMarket = (direction) => {
+    const currentIndex = marketOrder.indexOf(state.searchMarket);
+    const nextIndex = (currentIndex + direction + marketOrder.length) % marketOrder.length;
+    setSearchMarket(marketOrder[nextIndex]);
+  };
+
+  const finalizeAssetSelection = (didSelect) => {
+    if (!didSelect) return;
+    renderAssetContext();
+    renderLiveCalculation();
+    closeSearch();
+    requestAnimationFrame(renderLiveCalculation);
+  };
+
+  const selectAsset = async (symbol, price = "") => {
+    let asset = assetCatalog.find(item => item.symbol === symbol);
+
+    if (!asset && state.searchMarket === MARKET.CRYPTO) {
+      const cryptoItem = cryptoDataState.index.find(item => item.symbol === symbol);
+      if (cryptoItem) {
+        ensureCryptoAssetSpec(cryptoItem);
+        const latestPrice = await fetchLatestCryptoEntry(symbol).catch(() => cryptoDataState.priceMap.get(symbol) || "");
+        asset = {
+          symbol,
+          market:MARKET.CRYPTO,
+          meta:cryptoItem.meta,
+          price:latestPrice || cryptoDataState.priceMap.get(symbol) || "",
+          spec:"crypto",
+          tickSize:cryptoItem.tickSize,
+          priceDecimals:cryptoItem.priceDecimals,
+          qtyStep:cryptoItem.qtyStep,
+          minQty:cryptoItem.minQty,
+          minNotional:cryptoItem.minNotional,
+          quantityDecimals:cryptoItem.quantityDecimals
+        };
+      }
+    }
+
+    if (!asset || !assetSpecs[symbol]) return;
+
+    if (asset.market === MARKET.CRYPTO) {
+      const latestPrice = await fetchLatestCryptoEntry(symbol).catch(() => asset.price || "");
+      price = latestPrice || asset.price || price;
+    }
+
+    finalizeAssetSelection(setActiveAssetState({ symbol, price, market: asset.market }));
+  };
+
+  const selectManualMarket = (market) => {
+    const symbol = customLabels[market] || `Manual ${marketLabels[market]}`;
+    assetSpecs[symbol] = manualSpecForMarket(market);
+    finalizeAssetSelection(setActiveAssetState({ symbol, market, isManual: true }));
+  };
+
+  const openSearch = () => {
+    renderSearch();
+    searchLayer.classList.remove("is-expanded");
+    if (searchInput) searchInput.blur();
+    const searchBody = searchLayer.querySelector("[data-search-body]");
+    if (searchBody) searchBody.scrollTop = 0;
+    openSheet(searchLayer);
+    if (state.searchMarket === MARKET.CRYPTO) {
+      ensureCryptoIndex();
+      startCryptoPriceRefresh();
+    }
+  };
+
+  const closeSearch = () => {
+    stopCryptoPriceRefresh();
+    const activeSearchSheet = searchSheet || searchLayer.querySelector(".sheet-base");
+    if (!activeSearchSheet) return;
+    closeSheet(searchLayer, activeSearchSheet);
+  };
+
+  const detailsLayer = document.querySelector("[data-details]");
+  const detailsSheet = document.querySelector(".details-sheet");
+
+  const openDetails = () => {
+    calculate();
+    if (!state._calc || !state._calc.canCalculate) return;
+    renderDetails();
+    openSheet(detailsLayer);
+  };
+
+  const closeDetails = () => closeSheet(detailsLayer, detailsSheet);
+
+  const detailsCloseButton = document.querySelector("[data-close-details]");
+  if (detailsCloseButton) detailsCloseButton.addEventListener("click", closeDetails);
+  detailsLayer.addEventListener("click", e => { if (e.target === detailsLayer) closeDetails(); });
+  document.querySelector(".hero-footer__action").addEventListener("click", openDetails);
+
+  const fieldOrder = [FIELD.ENTRY, FIELD.STOP, FIELD.RISK, FIELD.BALANCE, FIELD.LEVERAGE];
+
+  const moveField = (direction) => {
+    const currentIndex = fieldOrder.indexOf(state.activeField);
+    if (currentIndex === -1) return;
+    const nextIndex = Math.min(Math.max(currentIndex + direction, 0), fieldOrder.length - 1);
+    if (nextIndex !== currentIndex) switchField(fieldOrder[nextIndex]);
+  };
+
+  /* ============================================================
+     MODAL / SHEET SYSTEM
+     Shared sheet open/close and gesture behavior.
+     ============================================================ */
+
+  const closeSheet = (layer, sheet, afterClose = null) => {
+    if (!layer.classList.contains("is-open") || layer.classList.contains("is-closing")) return;
+    let finished = false;
+    layer.classList.add("is-closing");
+    layer.classList.remove("is-dragging");
+    layer.setAttribute("aria-hidden", "true");
+    sheet.style.transition = "transform .30s var(--sheet-ease-in)";
+    layer.style.transition = "opacity .30s var(--sheet-ease-in)";
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      sheet.removeEventListener("transitionend", onEnd);
+      layer.classList.remove("is-open", "is-closing", "is-dragging", "is-expanded");
+      sheet.style.transition = "";
+      sheet.style.transform = "";
+      layer.style.transition = "";
+      layer.style.opacity = "";
+      if (afterClose) afterClose();
+    };
+
+    const onEnd = event => {
+      if (event.target === sheet && event.propertyName === "transform") finish();
+    };
+
+    sheet.addEventListener("transitionend", onEnd);
+    requestAnimationFrame(() => {
+      sheet.style.transform = "var(--sheet-closed-transform)";
+      layer.style.opacity = "0";
+    });
+    window.setTimeout(finish, 430);
+  };
+
+  const openSheet = (layer) => {
+    layer.classList.remove("is-closing", "is-dragging");
+    layer.style.opacity = "";
+    const sheet = layer.querySelector(".sheet-base");
+    if (sheet) {
+      sheet.style.transition = "";
+      sheet.style.transform = "";
+    }
+    layer.classList.add("is-open");
+    layer.setAttribute("aria-hidden", "false");
+  };
+
+  const attachSheetGestures = (layer, sheet, closeFn, opts = {}) => {
+    const { allowHorizontalSwipe = false, onHorizontalSwipe = null } = opts;
+    let startY = 0, startX = 0, lastY = 0, lastTime = 0, dragging = false, horizontalCommitted = false, dragAllowed = false;
+
+    sheet.addEventListener("touchstart", e => {
+      if (!layer.classList.contains("is-open") || layer.classList.contains("is-closing")) return;
+      const touch = e.touches[0];
+      startY = touch.clientY;
+      startX = touch.clientX;
+      lastY = startY;
+      lastTime = performance.now();
+      dragging = false;
+      horizontalCommitted = false;
+      dragAllowed = Boolean(e.target.closest(".sheet-grip-zone"));
+    }, { passive:true });
+
+    sheet.addEventListener("touchmove", e => {
+      if (!layer.classList.contains("is-open") || layer.classList.contains("is-closing")) return;
+      const touch = e.touches[0];
+      const dy = touch.clientY - startY;
+      const dx = touch.clientX - startX;
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+
+      if (!dragging && !horizontalCommitted && allowHorizontalSwipe && absX > absY + 8 && absX > 28) {
+        horizontalCommitted = true;
+        if (onHorizontalSwipe) onHorizontalSwipe(dx);
+        return;
+      }
+
+      if (!dragAllowed || absY < 4) return;
+      if (dy < 0 && opts.allowFullscreenSwipe) {
+        e.preventDefault();
+        dragging = true;
+        layer.classList.add("is-dragging");
+        lastY = touch.clientY;
+        lastTime = performance.now();
+        const lift = Math.max(dy * .18, -18);
+        sheet.style.transform = `translate3d(0, ${lift}px, 0)`;
+        return;
+      }
+      if (dy <= 0) return;
+      e.preventDefault();
+      dragging = true;
+      layer.classList.add("is-dragging");
+      lastY = touch.clientY;
+      lastTime = performance.now();
+      const progress = Math.min(dy / Math.max(sheet.offsetHeight, 1), 1);
+      sheet.style.transform = `translate3d(0, ${dy}px, 0)`;
+      layer.style.opacity = String(1 - progress * .42);
+    }, { passive:false });
+
+    sheet.addEventListener("touchend", e => {
+      if (!dragging) return;
+      const endY = e.changedTouches[0].clientY;
+      const dy = endY - startY;
+      const dt = Math.max(performance.now() - lastTime, 1);
+      const velocity = (endY - lastY) / dt;
+      const shouldExpand = opts.allowFullscreenSwipe && dy < -46;
+      const shouldClose = dy > Math.min(sheet.offsetHeight * .32, 190) || velocity > .55;
+      layer.classList.remove("is-dragging");
+      if (shouldExpand) {
+        layer.classList.add("is-expanded");
+        sheet.style.transition = "transform .32s var(--sheet-ease-out)";
+        sheet.style.transform = "var(--sheet-open-transform)";
+        sheet.addEventListener("transitionend", () => {
+          sheet.style.transition = "";
+          sheet.style.transform = "";
+        }, { once:true });
+      } else if (shouldClose) {
+        closeFn();
+      } else {
+        sheet.style.transition = "transform .32s var(--sheet-ease-out)";
+        layer.style.opacity = "";
+        sheet.style.transform = "var(--sheet-open-transform)";
+        sheet.addEventListener("transitionend", () => {
+          sheet.style.transition = "";
+          sheet.style.transform = "";
+        }, { once:true });
+      }
+      dragging = false;
+    }, { passive:true });
+
+    sheet.addEventListener("touchcancel", () => {
+      if (!dragging) return;
+      dragging = false;
+      layer.classList.remove("is-dragging");
+      sheet.style.transition = "transform .32s var(--sheet-ease-out)";
+      layer.style.opacity = "";
+      sheet.style.transform = "var(--sheet-open-transform)";
+      sheet.addEventListener("transitionend", () => {
+        sheet.style.transition = "";
+        sheet.style.transform = "";
+      }, { once:true });
+    }, { passive:true });
+  };
+
+  const openModal = (field) => {
+    prepareDraft(field);
+    openSheet(modal);
+    render();
+  };
+
+  const closeModal = () => {
+    commitDraft();
+    scheduleLiveCalculation();
+    closeSheet(modal, modalSheet, scheduleLiveCalculation);
+  };
+
+  const openContractModal = () => {
+    prepareDraft(FIELD.CONTRACT);
+    openSheet(contractLayer);
+    render();
+  };
+
+  const closeContractModal = () => {
+    commitDraft();
+    scheduleLiveCalculation();
+    closeSheet(contractLayer, contractSheet, scheduleLiveCalculation);
+  };
+
+  const openSettingsModal = (field) => {
+    prepareSettingsDraft(field);
+    openSheet(settingsLayer);
+    render();
+  };
+
+  const closeSettingsModal = () => {
+    commitSettingsDraft();
+    render();
+    closeSheet(settingsLayer, settingsSheet, render);
+  };
+
+  const cycleActiveMode = () => {
+    if (state.activeField === FIELD.STOP) convertStopMode();
+    if (state.activeField === FIELD.RISK) convertRiskMode();
+  };
+
+  attachSheetGestures(modal, modalSheet, closeModal, {
+    allowHorizontalSwipe: true,
+    onHorizontalSwipe: (dx) => moveField(dx < 0 ? 1 : -1)
+  });
+
+  attachSheetGestures(detailsLayer, detailsSheet, closeDetails);
+  attachSheetGestures(legalLayer, legalSheet, closeLegalModal);
+  attachSheetGestures(contractLayer, contractSheet, closeContractModal);
+  attachSheetGestures(settingsLayer, settingsSheet, closeSettingsModal, {
+    allowHorizontalSwipe: true,
+    onHorizontalSwipe: (dx) => moveSettingsField(dx < 0 ? 1 : -1)
+  });
+  attachSheetGestures(searchLayer, searchSheet, closeSearch, {
+    allowHorizontalSwipe:true,
+    allowFullscreenSwipe:true,
+    onHorizontalSwipe:(dx) => moveSearchMarket(dx < 0 ? 1 : -1)
+  });
+
+  /* ============================================================
+     MOBILE BROWSER INTERFERENCE SUPPRESSION
+     Prevent browser-native popups, long-press menus, drag ghosts,
+     unwanted text selection and double-tap zoom on app controls while
+     keeping the search input usable.
+     ============================================================ */
+
+  const isEditableTarget = (target) => Boolean(target && target.closest('input, textarea, [contenteditable="true"]'));
+  const isAppControlTarget = (target) => Boolean(target && target.closest('button, [role="button"], .row, .contract-row, .hero, .header-identity, .header-direction, .utility-action, .nav-item, .key, .modal-tab, .sheet-grip-zone'));
+
+  document.addEventListener('contextmenu', event => {
+    if (isEditableTarget(event.target)) return;
+    if (isAppControlTarget(event.target) || event.target.closest('.app, .sheet-layer')) event.preventDefault();
+  });
+
+  document.addEventListener('selectstart', event => {
+    if (isEditableTarget(event.target)) return;
+    if (event.target.closest('.app, .sheet-layer')) event.preventDefault();
+  });
+
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest('.app, .sheet-layer')) event.preventDefault();
+  });
+
+  document.addEventListener('gesturestart', event => {
+    event.preventDefault();
+  }, { passive:false });
+
+  document.addEventListener('dblclick', event => {
+    if (isEditableTarget(event.target)) return;
+    if (isAppControlTarget(event.target)) event.preventDefault();
+  }, { passive:false });
+
+  if (searchInput) {
+    searchInput.setAttribute('autocomplete', 'new-password');
+    searchInput.setAttribute('autocorrect', 'off');
+    searchInput.setAttribute('autocapitalize', 'off');
+    searchInput.setAttribute('spellcheck', 'false');
+    searchInput.addEventListener('search', event => {
+      state.searchQuery = event.target.value;
+      renderSearch();
+    });
+  }
+
+  /* ============================================================
+     EVENT BINDINGS
+     User interaction wiring only. Keep calculation rules in ENGINE.
+     ============================================================ */
+
+  gripZone.addEventListener("click", closeModal);
+  const contractCloseButton = document.querySelector("[data-close-contract]");
+  if (contractCloseButton) contractCloseButton.addEventListener("click", closeContractModal);
+  contractLayer.addEventListener("click", e => { if (e.target === contractLayer) closeContractModal(); });
+  if (settingsCloseButton) settingsCloseButton.addEventListener("click", closeSettingsModal);
+  settingsLayer.addEventListener("click", e => { if (e.target === settingsLayer) closeSettingsModal(); });
+  const legalCloseButton = document.querySelector("[data-close-legal]");
+  if (legalCloseButton) legalCloseButton.addEventListener("click", closeLegalModal);
+  legalLayer.addEventListener("click", e => { if (e.target === legalLayer) closeLegalModal(); });
+  const searchCloseButton = document.querySelector("[data-close-search]");
+  if (searchCloseButton) searchCloseButton.addEventListener("click", closeSearch);
+  searchLayer.addEventListener("click", e => { if (e.target === searchLayer) closeSearch(); });
+  document.querySelector("[data-header-asset]").addEventListener("click", openSearch);
+  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+  document.addEventListener("click", handleCopyTap);
+
+  document.querySelectorAll("[data-field]").forEach(row => {
+    const openField = () => row.dataset.field === FIELD.CONTRACT ? handleContractRowAction() : openModal(row.dataset.field);
+    row.addEventListener("click", e => {
+      if (row.dataset.field === FIELD.CONTRACT && !e.target.closest('[data-value="contract"]')) return;
+      openField();
+    });
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openField(); });
+  });
+
+  navItems.forEach(item => item.addEventListener("click", () => setActiveView(item.dataset.navView)));
+  if (settingsResetButton) settingsResetButton.addEventListener("click", clearSettingsDefaults);
+  document.querySelectorAll("[data-legal-open]").forEach(row => {
+    row.addEventListener("click", () => openLegalModal(row.dataset.legalOpen));
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openLegalModal(row.dataset.legalOpen); });
+  });
+
+  document.querySelectorAll("[data-settings-field]").forEach(row => {
+    const openField = () => openSettingsModal(row.dataset.settingsField);
+    row.addEventListener("click", openField);
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openField(); });
+  });
+
+  settingsTabs.forEach(tab => tab.addEventListener("click", () => switchSettingsField(tab.dataset.settingsTab)));
+  settingsKeys.forEach(key => key.addEventListener("click", () => settingsInputKey(key.dataset.settingsKey)));
+
+  searchTabs.forEach(tab => tab.addEventListener("click", () => setSearchMarket(tab.dataset.marketTab)));
+  searchInput.addEventListener("input", e => {
+    state.searchQuery = e.target.value;
+    renderSearch();
+    if (state.searchMarket === MARKET.CRYPTO) refreshCryptoSearchPrices();
+  });
+  searchList.addEventListener("click", async e => {
+    const assetButton = e.target.closest("[data-select-asset]");
+    const manualButton = e.target.closest("[data-select-manual]");
+    if (!assetButton && !manualButton) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (assetButton) {
+      const symbol = assetButton.dataset.selectAsset;
+      const asset = assetCatalog.find(item => item.symbol === symbol);
+      await selectAsset(symbol, asset && asset.market === MARKET.CRYPTO ? asset.price : "");
+      return;
+    }
+    selectManualMarket(manualButton.dataset.selectManual);
+  });
+
+  tabs.forEach(tab => tab.addEventListener("click", () => switchField(tab.dataset.tab)));
+  keys.forEach(key => key.addEventListener("click", () => inputKey(key.dataset.key)));
+  contractKeys.forEach(key => key.addEventListener("click", () => {
+    if (key.dataset.contractKey === "clear") {
+      state.draft = "";
+      state.values.contract = "";
+      render();
+      return;
+    }
+    inputKey(key.dataset.contractKey);
+  }));
+  inputDisplay.addEventListener("click", cycleActiveMode);
+
+  window.addEventListener("keydown", e => {
+    if (searchLayer.classList.contains("is-open") && e.key === "Escape") { closeSearch(); return; }
+    if (legalLayer.classList.contains("is-open") && e.key === "Escape") { closeLegalModal(); return; }
+    const inputOpen = modal.classList.contains("is-open");
+    const contractOpen = contractLayer.classList.contains("is-open");
+    const settingsOpen = settingsLayer.classList.contains("is-open");
+    if (!inputOpen && !contractOpen && !settingsOpen) return;
+
+    if (settingsOpen) {
+      if (/^\d$/.test(e.key)) settingsInputKey(e.key);
+      if (e.key === ".") settingsInputKey(".");
+      if (e.key === "Backspace") settingsInputKey("back");
+      if (e.key === "ArrowLeft") moveSettingsField(-1);
+      if (e.key === "ArrowRight") moveSettingsField(1);
+      if (e.key === "Escape" || e.key === "Enter") closeSettingsModal();
+      return;
+    }
+
+    if (/^\d$/.test(e.key)) inputKey(e.key);
+    if (inputOpen && e.key === ".") inputKey(".");
+    if (e.key === "Backspace") inputKey("back");
+    if (inputOpen && e.key === "ArrowLeft") moveField(-1);
+    if (inputOpen && e.key === "ArrowRight") moveField(1);
+    if (e.key === "Escape" || e.key === "Enter") {
+      if (contractOpen) closeContractModal();
+      if (inputOpen) closeModal();
+    }
+  });
+
+  /* ============================================================
+     RESET / STATE HYDRATION
+     Reset behavior and derived UI-state cleanup.
+     ============================================================ */
+
+  const resetSheetState = (layer, sheet) => {
+    if (!layer) return;
+    layer.classList.remove("is-open", "is-closing", "is-dragging", "is-expanded");
+    layer.setAttribute("aria-hidden", "true");
+    layer.style.opacity = "";
+    if (sheet) {
+      sheet.style.transition = "";
+      sheet.style.transform = "";
+    }
+  };
+
+  const resetCalculatorState = () => {
+    state.renderToken += 1;
+
+    state.asset = null;
+    state.direction = "long";
+    state.activeField = FIELD.ENTRY;
+    state.draft = "";
+    state.lastValidDraft = "";
+    state.stopMode = STOP_MODE.PRICE;
+    state.riskMode = RISK_MODE.PERCENT;
+    state.searchMarket = MARKET.FOREX;
+    state.searchQuery = "";
+    state.manualTouched = false;
+    state.activeView = "calc";
+    state.values = {
+      entry: "",
+      stop: "",
+      risk: settingsState.defaults.risk || "",
+      balance: settingsState.defaults.balance || "",
+      leverage: settingsState.defaults.leverage || "",
+      contract: "1"
+    };
+    clearStopAnchor();
+    state._calc = readCalculationState();
+
+    resetSheetState(modal, modalSheet);
+    resetSheetState(contractLayer, contractSheet);
+    resetSheetState(settingsLayer, settingsSheet);
+    resetSheetState(legalLayer, legalSheet);
+    resetSheetState(searchLayer, searchSheet);
+    resetSheetState(detailsLayer, detailsSheet);
+
+    document.body.classList.remove("sheet-active", "sheet-closing");
+
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.blur();
+    }
+
+    const searchBody = searchLayer ? searchLayer.querySelector("[data-search-body]") : null;
+    if (searchBody) searchBody.scrollTop = 0;
+
+    const directionNode = document.querySelector(".header-direction");
+    if (directionNode) {
+      directionNode.textContent = "Long";
+      directionNode.style.color = "var(--long)";
+    }
+
+    renderAssetContext();
+    renderRows();
+    renderSettingsRows();
+    renderModal();
+    renderContractModal();
+    renderSearch();
+    calculate();
+  };
+
+  const hasUserStop = () => Boolean(state.values.stop && stopPriceFromMode() > 0);
+
+  const directionNode = document.querySelector(".header-direction");
+  if (directionNode) {
+    directionNode.addEventListener("click", () => {
+      const entry = entryPrice();
+      const shouldMirrorStop = hasUserStop();
+      const oldStopPrice = shouldMirrorStop ? stopPriceFromMode() : 0;
+      const distance = shouldMirrorStop && entry ? Math.abs(entry - oldStopPrice) : 0;
+
+      state.direction = state.direction === "long" ? "short" : "long";
+      directionNode.textContent = state.direction === "long" ? "Long" : "Short";
+      directionNode.style.color = state.direction === "long" ? "var(--long)" : "var(--short)";
+
+      if (shouldMirrorStop && entry && distance > 0) {
+        const mirrored = roundToNearestTick(state.direction === "long" ? entry - distance : entry + distance, spec().tickSize || Number(`1e-${marketPriceDecimals(spec())}`));
+        state.stopAnchorDistance = String(distance);
+        state.stopAnchorPrice = String(mirrored);
+        state.stopAnchorMode = state.stopAnchorMode || state.stopMode;
+        state.values.stop = stopRawFromPrice(state.stopMode, mirrored, distance);
+      } else {
+        state.values.stop = "";
+        clearStopAnchor();
+      }
+
+      render();
+    });
+  }
+
+  document.querySelector("[data-reset]").addEventListener("click", resetCalculatorState);
+
+  hydrateSettingsDefaults();
+  applySettingsDefaultsToCalc();
+  ensureDailyFxRates();
+  hydrateCryptoIndexCache();
+  if (!cryptoDataState.index.length) cryptoDataState.index = fallbackCryptoIndex();
+  renderSearch();
+  render();
+})();
+</script>
+</body>
+</html>
